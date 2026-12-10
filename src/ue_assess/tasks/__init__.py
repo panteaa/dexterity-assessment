@@ -127,9 +127,9 @@ def who_did_the_test(skeleton: Skeleton3D, working: int | None, at_work: Iterabl
     """The reason the hand taken as the patient's may be another person's, or None.
 
     Each test takes the hand that did most of it as the patient's (``working``). An
-    examiner who demonstrated more of the test than the child then did can
-    therefore be taken for the patient, and the child's work for another person's.
-    Nothing is assumed about which of two hands is the child's. A reason is
+    examiner who demonstrated more of the test than the patient then did can
+    therefore be taken for the patient, and the patient's work for another person's.
+    Nothing is assumed about which of two hands is the patient's. A reason is
     returned when two cameras measured clearly different sizes
     (``different_people``), the hand taken as the patient's is the larger, and a
     smaller one also made events at the apparatus (``at_work`` lists the hands that

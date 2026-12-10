@@ -224,9 +224,9 @@ hands that made equally many (none, for example), it is the one whose fingertips
 furthest over the box there. The timed part is the one the clinician set or, if none is
 set, the one found for the hand that made the most carries in the whole recording. If
 the hand doing the test is the larger of two such hands, as when an examiner
-demonstrated more carries than the child then made, the clinician is asked who did the
+demonstrated more carries than the patient then made, the clinician is asked who did the
 test, and the block count and the other counts are estimates. Moving the start and end
-to the child's carries makes the child's hand the one doing the test, and its carries
+to the patient's carries makes the patient's hand the one doing the test, and its carries
 count.
 
 In three situations another person's hand that reaches in while the patient's is away
@@ -327,7 +327,7 @@ examiner's demonstration, is listed as theirs, and its events are not counted. A
 turned during the patient's attempt, while the patient's hand was tracked away from that
 peg, is not counted as turned. That leaves the test without a time, and a note names the
 peg. If the hand taken as the patient's is the larger of the two and the smaller one
-also handled pegs, as when an examiner demonstrated the whole test after the child's
+also handled pegs, as when an examiner demonstrated the whole test after the patient's
 try, the clinician is asked who did the test, and the time and the pegs turned are
 estimates. With one camera, between hands of about the same size, or for a hand the two
 cameras saw too briefly to measure, it is not known who turned a peg, and every turn
@@ -372,6 +372,6 @@ was also developed on these recordings. Counted and timed from the video frame b
 frame, the trials gave 47 blocks, about 24.0 s and 23.05 s; the analysis reports 47
 blocks, 24.05 s and 23.01 s, each *estimated*.
 
-What has not been checked: children, patients, the two-camera
+What has not been checked: patients, the two-camera
 analysis beyond one session, other clinic rooms, other camera layouts on real
 recordings, and apparatus of other makes.

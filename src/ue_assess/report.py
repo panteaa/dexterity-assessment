@@ -2228,7 +2228,7 @@ REFUSAL = (
 NOTHING_FOUND = "The results of the selected recordings hold no information on this."
 
 # Questions that are never answered: what the patient has, how a result compares
-# with other children, how the patient will do, and what should be done about it.
+# with other patients, how the patient will do, and what should be done about it.
 _CLINICAL = re.compile(
     r"\b(?:diagnos\w*|impair\w*|deficit\w*|disorder\w*|severe\w*|severity|spastic\w*|palsy|hemipleg\w*|dipleg\w*"
     r"|normal\w*|abnormal\w*|typical\w*|good|bad|poor|age|norms?|normative|percentile\w*"

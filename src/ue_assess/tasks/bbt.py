@@ -1805,8 +1805,8 @@ def analyze(scene: TableScene, skeleton: Skeleton3D, apparatus: dict, review: di
     # The hand that did the test is the one that did the most in the timed part. The
     # timed part is the one the clinician set, or else the one found using the hand
     # that did the most in the whole recording. This lets a clinician move the start
-    # and end onto the child's test and have the child's carries counted, even when
-    # an examiner demonstrated more of the test than the child did.
+    # and end onto the patient's test and have the patient's carries counted, even when
+    # an examiner demonstrated more of the test than the patient did.
     if said_start is not None:
         hand, events, attempts, began, starts = read(timed_from(float(said_start)))
     else:

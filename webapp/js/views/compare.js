@@ -5,7 +5,7 @@
  * way, are compared, in the order they were made. The server chooses the value in
  * each row that the others are compared with and computes each change. A change is written in
  * the measure's own unit and in percent, with no word or color for better or worse:
- * for the movement measures that depends on the child and on the aim of the
+ * for the movement measures that depends on the patient and on the aim of the
  * therapy. Only the score, taken by the software or by the clinician, has an agreed
  * direction, and the table says which.
  *

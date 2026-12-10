@@ -66,8 +66,8 @@ NOTICE = ("Your question is sent to the language model on this computer, togethe
           "recordings. Nothing leaves this computer. The software itself sends no patient name, recording name or date, and takes "
           "those names out of what you type. It cannot know other names, so leave names out of your questions.")
 
-OTHER_PATIENTS = ("This assistant sees only the selected recordings of the patient who is open. It holds nothing on other patients, on "
-                  "groups of patients or on what other children do.")
+OTHER_PATIENTS = ("This assistant sees only the selected recordings of the patient who is open. It holds nothing on other patients or on "
+                  "groups of patients.")
 NOT_A_QUESTION = ("This reads as an instruction to the assistant, not as a question about the recordings, so it was not sent to the "
                   "language model. Ask about what was measured in the selected recordings.")
 TYPED_STAYS = "What the clinician typed is never sent to the language model; these are the entries as they are stored."

@@ -54,7 +54,7 @@ Hand Landmarker and RTMPose (which has its own hand detector and also looks wher
 MediaPipe found a hand). Each returns 21 points per hand: the wrist and four points
 along each finger.
 
-Neither model was trained on the hands of the children this app is meant for, so
+Neither model was trained on the hands of the patients this app is meant for, so
 neither is trusted alone. Where both place a joint in the same spot, the estimate is far more
 likely to be right; where they differ, that difference goes into the joint's error
 estimate.
@@ -228,7 +228,7 @@ span is recorded for the recording and, where two cameras saw it, for each hand.
   between a left and a right hand, between pieces seen at the same time in two places,
   or across a stretch in between that could be the same hand. A piece that could belong
   to either hand is left unjoined. No speed limit is set beyond what a hand can
-  physically do: a slow child who moves quickly while out of sight is still the same
+  physically do: a slow patient who moves quickly while out of sight is still the same
   hand.
 - A piece seen for less time than a bridged gap lasts (one hand reconstructed a second
   time, a false detection between misses, a glimpse of a hand) competes with another

@@ -9,8 +9,8 @@ comment. The timeline's curves and the joints' range of motion are built in
 `src/ue_assess/curves.py` from the angles defined in `src/ue_assess/rom.py`.
 
 Nothing is compared with a norm, because no reference values for these measures
-exist for the children this app is meant for. No value is called better or worse either:
-whether a faster, straighter or shorter movement is progress depends on the child
+exist for the patients this app is meant for. No value is called better or worse either:
+whether a faster, straighter or shorter movement is progress depends on the patient
 and on the therapy goal. Only the test score has an agreed direction.
 
 ## Movements

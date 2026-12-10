@@ -3,13 +3,13 @@
 Comparison is only ever made between recordings of the same test done with the same
 hand, in the order they were recorded, and always against the patient's own earlier
 recording: there are no reference values for these measures in the
-children this app is meant for to compare against.
+patients this app is meant for to compare against.
 
 A change is reported in the measure's own unit and in percent, with no verdict. Only
 the test score has an agreed direction (a shorter time or more blocks is the better
 performance). The same holds for the clinician's own score and the Functional
 Dexterity Test's time with penalties, which are other forms of that score. For every
-other measure, whether more or less is "better" depends on the child and the therapy
+other measure, whether more or less is "better" depends on the patient and the therapy
 goal, and is left to the clinician.
 
 Values that do not measure the same thing are not compared, and the comparison says

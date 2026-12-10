@@ -355,7 +355,7 @@ CAME_BACK_PEGS = 3.0
 ABOVE_PEGS = 4.0
 # The start or the end of the test counts as seen when the hand fixes it to within
 # this. The score's error is then far smaller than the test's own repeatability:
-# two tries by the same child differ by seconds (a minimal detectable change of 4 s
+# two tries by the same patient differ by seconds (a minimal detectable change of 4 s
 # for the non-affected hand and 12 s for the affected one is reported by
 # Mendoza-Sánchez et al., Eur J Pediatr 2022).
 SCORE_TOLERANCE_S = 0.5

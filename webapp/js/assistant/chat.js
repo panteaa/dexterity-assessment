@@ -3,7 +3,7 @@
  * results.
  *
  * The server refuses what the results cannot answer (a diagnosis, what to do, how
- * other children do) before any model is asked, checks every answer against the
+ * other patients do) before any model is asked, checks every answer against the
  * facts it was given, and keeps the conversation with the patient's results, not in
  * the browser. Each answer lists the facts it used. With no language model set up
  * the server still answers, by listing the facts that match the question.

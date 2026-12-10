@@ -6,7 +6,7 @@ two Intel RealSense depth cameras, placed wherever both see the hand and the
 apparatus. The software works out where the cameras are, finds the apparatus and
 the hand, times or counts the test, and describes how the hand moved. Every result
 shows how far it can be trusted, and the clinician can correct anything the software
-got wrong. It was written for use with children in a clinic. Everything runs on the
+got wrong. It was written for use with patients in a clinic. Everything runs on the
 clinic's own computer, so patient recordings never leave it.
 
 ![A recording in the app: the two camera views with the tracked hand, the score with its status, the 3D view, the timeline strip and the tabs](docs/images/app-recording.png)
@@ -99,7 +99,7 @@ frame by frame: 47 against 47 blocks, 24.05 s against about 24.0 s, and 23.01 s
 against 23.05 s.
 
 The joint angles of the range of motion have not been compared with a goniometer
-([details](docs/how-it-works.md#range-of-motion)). Children, patients, other
+([details](docs/how-it-works.md#range-of-motion)). Patients, other
 clinics and other apparatus have not been tried.
 Details: [how these were checked](docs/tests.md#how-these-were-checked).
 
