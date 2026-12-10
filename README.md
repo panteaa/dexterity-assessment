@@ -17,13 +17,9 @@ clinic's own computer, so patient recordings never leave it.
 
 ## Download
 
-<!-- DOWNLOAD_LINKS: placeholder release links, to be replaced when the first release is published. -->
 [![Download for Mac](docs/images/download-mac.svg)](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Mac.dmg)
-&nbsp;
-[![Download for Windows](docs/images/download-windows.svg)](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Windows-Setup.exe)
 
-Mac with Apple silicon and macOS 15 or later; Windows 10 or 11, 64-bit (the Windows
-version has not been tried yet). No terminal is needed. The app is not signed yet,
+Mac with Apple silicon and macOS 15 or later. There is no Windows download yet. No terminal is needed. The app is not signed yet,
 so the first time you open it the computer asks whether to trust it: see [Install
 and start the app](docs/install.md).
 
