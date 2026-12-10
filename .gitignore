@@ -21,8 +21,8 @@ packaging/build/
 packaging/dist/
 packaging/dmg/
 
-# The tutorial video is kept out until its owner has approved it.
-tutorial-video/
+# An earlier cut of the tutorial video.
+tutorial-video/old-narrated/
 
 # Compares the analysis with human scoring that is not part of this project; kept locally only.
 tools/validate_legacy.py

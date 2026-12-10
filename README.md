@@ -27,6 +27,9 @@ version has not been tried yet). No terminal is needed. The app is not signed ye
 so the first time you open it the computer asks whether to trust it: see [Install
 and start the app](docs/install.md).
 
+A three-minute [tutorial video](tutorial-video/tutorial.mp4) (no sound) walks through
+the app with one recording.
+
 ## Quick start
 
 [A short demonstration](docs/images/demo.gif): open a patient, open a recording,
