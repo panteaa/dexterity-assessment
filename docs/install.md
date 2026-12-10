@@ -6,33 +6,24 @@ files once, and even that can be done from a USB stick instead.
 
 ## What you need
 
-- **Mac**: Apple silicon (M1 or later), macOS 15 or later.
-- **Windows**: Windows 10 or 11, 64-bit.
+- A Mac with Apple silicon (M1 or later) and macOS 15 or later. There is no Windows
+  version yet.
 - About 0.5 GB for the app, plus room for the results (about 30 MB per minute of
   recording) on the computer or on a protected drive.
 
-> **The Windows version has not been tried yet.** It has not yet been built or
-> installed on a Windows computer. Treat it as a test version until it has.
-
 ## 1. Download and install
 
-<!-- DOWNLOAD_LINKS: placeholder release links, to be replaced when the first release is published. -->
-| | download | install |
-|---|---|---|
-| Mac | [Dexterity-Assessment-Mac.dmg](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Mac.dmg) (about 180 MB) | Open the file. In the window that appears, drag **Dexterity Assessment** onto **Applications**. |
-| Windows | [Dexterity-Assessment-Windows-Setup.exe](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Windows-Setup.exe) | Run the file and follow the steps. No administrator rights are needed. |
+Download [Dexterity-Assessment-Mac.dmg](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Mac.dmg)
+(about 180 MB) and open it. In the window that appears, drag **Dexterity Assessment**
+onto **Applications**.
 
 ## 2. Open it the first time
 
-The app is not signed by Apple or Microsoft yet, so the computer asks once whether
-to trust it.
+The app is not signed by Apple yet, so the computer asks once whether to trust it.
 
-- **Mac**: open **Dexterity Assessment** from Applications. When macOS says it cannot
-  check the app, press **Done**. Open **System Settings**, **Privacy & Security**,
-  scroll down and press **Open Anyway**, enter your password, and press **Open
-  Anyway** again.
-- **Windows**: if a blue window says "Windows protected your PC", press **More info**,
-  then **Run anyway**.
+Open **Dexterity Assessment** from Applications. When macOS says it cannot check the
+app, press **Done**. Open **System Settings**, **Privacy & Security**, scroll down
+and press **Open Anyway**, enter your password, and press **Open Anyway** again.
 
 After that, the app opens like any other. The first start of a new version can take
 a minute or more before the browser opens. (On macOS 15 and later, right-clicking
@@ -71,29 +62,25 @@ finish. To quit it:
 ![The app's top bar with the Quit button](images/install-quit.png)
 
 - press **Quit** at the right of the app's top bar;
-- or, on a Mac, right-click its icon in the Dock and choose **Quit**;
-- or, on Windows, click its icon next to the clock and choose **Quit**.
+- or right-click its icon in the Dock and choose **Quit**.
 
 If an analysis is running, the app asks first. The finished steps are kept, and the
 rest runs when the recording is analyzed again.
 
-To open the app again, open **Dexterity Assessment** from Applications (Mac) or the
-Start menu (Windows). If it is already running, this opens it in the browser again.
+To open the app again, open **Dexterity Assessment** from Applications. If it is
+already running, this opens it in the browser again.
 
 ## Update and uninstall
 
-- **Update**: download the new version. On a Mac, replace the app in Applications;
-  on Windows, run the new installer. Settings, model files and results are kept.
+- **Update**: download the new version and replace the app in Applications.
+  Settings, model files and results are kept.
   Results made by an earlier version may show as **Out of date**; press **Analyze
   again** to bring them up to date.
-- **Uninstall**: on a Mac, drag the app from Applications to the Trash. On Windows,
-  open **Settings**, **Apps**, **Dexterity Assessment**, **Uninstall**.
+- **Uninstall**: drag the app from Applications to the Trash.
 
 Uninstalling does not delete settings, model files or results, which hold patient
-data. They are in:
-
-- Mac: `~/Library/Application Support/Dexterity Assessment`
-- Windows: `%LOCALAPPDATA%\Dexterity Assessment`
+data. They are in
+`~/Library/Application Support/Dexterity Assessment`.
 
 Delete that folder to remove them, unless the results folder was moved elsewhere in
 Settings; then delete that folder too.
