@@ -1,0 +1,4 @@
+# What packaging/build.py makes.
+build/
+dist/
+dmg/

@@ -1,0 +1,506 @@
+/*
+ * The report panel and the chat panel (js/assistant/), wherever a page puts them:
+ * a tab of the patient page, the side panel of a recording.
+ *
+ * Colors and sizes are the custom properties of app.css, and sizes are in rem, so
+ * the panels follow the text size chosen in the bar at the top.
+ */
+
+.assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 82ch;
+  container-type: inline-size;
+}
+
+.assistant__scope {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.assistant__scope-label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.assistant__bar,
+.assistant__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.assistant__tools {
+  margin-left: auto;
+}
+
+.assistant__empty {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.assistant__quiet {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.assistant__refused {
+  padding: 12px 0;
+}
+
+/* The small buttons that lead from a sentence to a moment or a measure. */
+.assistant__refs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: baseline;
+}
+
+.assistant__ref {
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.assistant__ref:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.assistant__ref[data-kind="time"]::before,
+.assistant__at::before {
+  content: "\25B8\00a0";
+}
+
+/* A sentence that is itself the link to its moment or measure: plain text, highlighted under the pointer. */
+.assistant__line {
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.assistant__line:hover,
+.assistant__line:focus-visible {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* The moment a sentence links to, shown small after it. */
+.assistant__at {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.assistant__plain {
+  cursor: help;
+}
+
+.assistant__lead {
+  font-weight: 650;
+}
+
+/* ---- report ----------------------------------------------------------------- */
+
+.assistant-report__model {
+  white-space: nowrap;
+}
+
+/* An option few reports need, so it is styled quietly. */
+.assistant-report__rom {
+  font-size: 0.87rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.assistant-report__paper {
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-wrap: break-word;
+}
+
+.assistant-report__title {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+}
+
+.assistant-report__meta {
+  margin-bottom: 14px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.assistant-report__section {
+  margin-bottom: 12px;
+}
+
+.assistant-report__section h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 3px;
+}
+
+/* What the language model wrote is set apart by a rule down its side as well as by its label. */
+.assistant-report__section[data-source="model"] {
+  padding-left: 10px;
+  border-left: 3px solid var(--line-strong);
+}
+
+.assistant-report__by {
+  white-space: normal;
+}
+
+/* One short statement per line, without bullets; the line naming a recording heads the statements about it. */
+.assistant-report__sentences {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.4;
+}
+
+/* Wrapped lines of a statement are indented, so the start of each statement is easy to find. */
+.assistant-report__sentences li {
+  margin-bottom: 2px;
+  padding-left: 0.9em;
+  text-indent: -0.9em;
+}
+
+.assistant-report__sentences li[data-role="lead"] {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.assistant-report__sentences li[data-role="lead"]:not(:first-child) {
+  margin-top: 8px;
+}
+
+.assistant-report__paragraph {
+  margin: 0 0 8px;
+}
+
+.assistant-report__own {
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.assistant-report__table {
+  margin: 4px 0 12px;
+  font-size: 0.87rem;
+}
+
+.assistant-report__table caption {
+  padding: 4px 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.assistant-report__check {
+  margin: 14px 0 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 4px;
+  font-size: 0.87rem;
+}
+
+.assistant-report__check[data-status="flags"],
+.assistant-report__check[data-status="removed"] {
+  background: var(--notice-soft);
+}
+
+.assistant-report__verdict {
+  font-weight: 650;
+}
+
+.assistant-report__check[data-status="passed"] .assistant-report__verdict::before {
+  content: "\2713\00a0";
+}
+
+.assistant-report__check[data-status="flags"] .assistant-report__verdict::before,
+.assistant-report__check[data-status="removed"] .assistant-report__verdict::before {
+  content: "!\00a0";
+}
+
+.assistant-report__found {
+  color: var(--muted);
+}
+
+.assistant-report__signature {
+  margin: 16px 0 6px;
+  white-space: pre-wrap;
+}
+
+.assistant-report__notice {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.assistant-report__editing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assistant-report__editor {
+  min-height: 320px;
+  font: inherit;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* ---- chat ------------------------------------------------------------------- */
+
+.assistant-chat__model {
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--notice-soft);
+  border-radius: 4px;
+  font-size: 0.87rem;
+}
+
+/* Above the conversation: its subject (when the page does not already show it) and the button that clears it. */
+.assistant-chat__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 1.2rem;
+}
+
+.assistant-chat__clear {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.assistant-chat__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(56vh, 560px);
+  overflow-y: auto;
+  padding: 2px;
+}
+
+/*
+ * Where the panel has a fixed height (the side of a recording, a tab of a
+ * recording on one screen), it fills it: the conversation takes the space the
+ * question box leaves and is the only part that scrolls.
+ */
+.dash .tabs__pane:not([hidden]):has(> .assistant-chat) {
+  display: flex;
+  flex-direction: column;
+}
+
+.assistant-chat {
+  flex: 1;
+  min-height: 0;
+}
+
+.assistant-chat__thread > * {
+  flex: none;
+}
+
+.assistant-chat__turn {
+  align-self: flex-start;
+  max-width: 94%;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.assistant-chat__turn p {
+  margin: 0;
+}
+
+.assistant-chat__turn p + p,
+.assistant-chat__turn p + details {
+  margin-top: 4px;
+}
+
+.assistant-chat__turn[data-role="clinician"] {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+/* A refusal is shown as plain text under its own label. */
+.assistant-chat__turn[data-refused] {
+  background: var(--notice-soft);
+  border-color: var(--line-strong);
+}
+
+.assistant-chat__turn--waiting {
+  color: var(--muted);
+}
+
+.assistant-chat__label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.assistant-chat__text {
+  white-space: pre-line;
+}
+
+.assistant-chat__detail,
+.assistant-chat__moved {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.assistant-chat__facts > summary {
+  font-size: 0.85rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.assistant-chat__facts ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+}
+
+.assistant-chat__more > summary {
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.assistant-chat__more[open] > summary {
+  display: none;
+}
+
+.assistant-chat__suggested {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.assistant-chat__more:not([open]) + .assistant-chat__form {
+  margin-top: -4px;
+}
+
+.assistant-chat__suggestion {
+  padding: 4px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.87rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assistant-chat__suggestion:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.assistant-chat__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.assistant-chat__box {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  font: inherit;
+  resize: vertical;
+}
+
+.assistant-chat__notice {
+  margin: -4px 0 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: help;
+}
+
+/* ---- in a narrow place ------------------------------------------------------ */
+
+/* In the narrow side panel of a recording, the report is shown without a frame and slightly smaller. */
+@container (max-width: 460px) {
+  .assistant-report__paper {
+    padding: 0;
+    border: 0;
+    font-size: 0.93rem;
+  }
+
+  .assistant__tools {
+    margin-left: 0;
+  }
+}
+
+/* ---- the report on paper ---------------------------------------------------- */
+
+/* The printed copy of the report (report.js); it exists only while the page prints. */
+.assistant-print {
+  display: none;
+}
+
+@media print {
+  html.assistant-printing body > :not(.assistant-print) {
+    display: none !important;
+  }
+
+  html.assistant-printing .assistant-print {
+    display: block;
+  }
+
+  .assistant-print .assistant-report__paper {
+    padding: 0;
+    border: 0;
+  }
+
+  .assistant-print .assistant__refs,
+  .assistant-print .assistant__at,
+  .assistant-print .no-print {
+    display: none;
+  }
+
+  .assistant-print .assistant-report__section[data-source="model"] {
+    border-left-color: #000000;
+  }
+
+  .assistant-print .assistant-report__check {
+    padding: 0;
+    background: none;
+  }
+
+  .assistant-print .assistant-report__section,
+  .assistant-print .assistant-report__check {
+    break-inside: avoid;
+  }
+}

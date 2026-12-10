@@ -1,0 +1,20 @@
+# The exact versions this release was developed and tested with (Python 3.12,
+# macOS on Apple Silicon). `pip install -e .` accepts newer ones; install from this
+# file to reproduce the tested environment:  pip install -r requirements.txt -e .
+# Only an editable install from a clone of the repository is supported: a regular
+# `pip install` leaves out the web app and has nowhere to keep settings, results and
+# model files.
+numpy==2.5.5
+scipy==1.18.1
+opencv-python==5.1.0.95
+opencv-contrib-python==5.1.0.95
+onnxruntime==1.32.0
+mediapipe==1.2.3
+rtmlib==0.0.16
+imageio-ffmpeg==0.8.2
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+# tests only
+pytest==9.2.0
+httpx2==2.17.0

@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Local settings and everything derived from patient recordings stay off GitHub.
+settings.json
+library/
+models/
+*.log
+.log
+# What the launcher keeps beside them when run from a clone (python -m ue_assess.launcher).
+app.lock
+launcher.json
+
+# The build environment of packaging/README.md, and what packaging/build.py makes there.
+build-env/
+packaging/build/
+packaging/dist/
+packaging/dmg/
+
+# The tutorial video is kept out until its owner has approved it.
+tutorial-video/
+
+# Compares the analysis with human scoring that is not part of this project; kept locally only.
+tools/validate_legacy.py
+tests/test_validate_legacy.py
+
+# The reader for an older export layout and its tests are used on this computer only.
+src/ue_assess/io/legacy.py
+tests/test_legacy.py

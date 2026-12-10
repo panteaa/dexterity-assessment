@@ -1,0 +1,82 @@
+# Every package the installed app is built from, at the version it was tested with.
+# requirements.txt and requirements-app.txt name the packages the program asks for;
+# this file adds everything those pull in, so a build months from now gets the same
+# libraries as the tested one. Install it without letting pip choose anything else,
+# then check that nothing is missing on this system:
+#
+#   pip install --no-deps -r packaging/requirements-lock.txt
+#   pip install --no-deps --no-build-isolation -e .
+#   pip check
+#
+# Made on Dec 6, 2026 from the development environment (.venv, macOS on Apple
+# silicon, Python 3.12) plus the build tools. The build tools' own dependencies
+# (altgraph, macholib, setuptools) and the Windows-only packages were resolved from
+# PyPI on that date instead. uvicorn's optional extras (httptools, uvloop,
+# watchfiles, websockets, python-dotenv, PyYAML) are left out: nothing requires them
+# and the app does not use them. tests/test_packaging.py checks that this file agrees with the other two.
+# If you change a version in either of them, change it here too.
+
+# The program
+absl-py==2.5.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+cffi==2.1.1
+click==8.5.1
+colorama==0.4.6 ; sys_platform == "win32"
+contourpy==1.4.0
+cycler==0.12.1
+fastapi==0.165.0
+flatbuffers==25.12.19
+fonttools==4.69.1
+h11==0.16.0
+idna==3.20
+imageio-ffmpeg==0.8.2
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mediapipe==1.2.3
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-contrib-python==5.1.0.95
+opencv-python==5.1.0.95
+opentelemetry-api==1.45.2
+packaging==26.4
+pillow==13.0.0
+protobuf==7.36.2
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyparsing==3.3.3
+python-dateutil==4.0.0
+rtmlib==0.0.16
+scipy==1.18.1
+sounddevice==0.5.6
+starlette==1.10.0
+tqdm==4.70.1
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+uvicorn==0.55.0
+
+# The build (requirements-app.txt)
+altgraph==0.17.5
+macholib==1.16.4 ; sys_platform == "darwin"
+pefile==2023.2.7 ; sys_platform == "win32"
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+pyobjc-core==13.1 ; sys_platform == "darwin"
+pyobjc-framework-Cocoa==13.1 ; sys_platform == "darwin"
+pystray==0.19.5 ; sys_platform == "win32"
+pywin32-ctypes==0.2.3 ; sys_platform == "win32"
+setuptools==84.2.1
+six==1.17.0 ; sys_platform == "win32"
+truststore==0.10.5
+
+# The tests, which the release workflow runs before it builds. The app leaves them out.
+httpcore2==2.17.0
+httpx2==2.17.0
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0

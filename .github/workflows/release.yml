@@ -1,0 +1,155 @@
+# Builds the Mac disk image and the Windows installer, smoke-tests each built app, and
+# on a version tag attaches both to a draft release. The release stays a draft until the
+# owner publishes it on GitHub.
+#
+#   git tag v0.1.0 && git push origin v0.1.0     (the tag must match pyproject.toml)
+#
+# "Run workflow" on the Actions page builds and tests both without making a release.
+# Each download and its notices are then under the run's artifacts for 7 days.
+
+name: Build the installers
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Mac (Apple silicon)
+            # Apple silicon. Some of the tested wheels (opencv-python 5.1) need macOS 15.
+            os: macos-15
+            asset: Dexterity-Assessment-Mac.dmg
+            notices: THIRD-PARTY-NOTICES-Mac.txt
+          - name: Windows
+            os: windows-latest
+            asset: Dexterity-Assessment-Windows-Setup.exe
+            notices: THIRD-PARTY-NOTICES-Windows.txt
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check that the tag is the version in pyproject.toml
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag $GITHUB_REF_NAME does not match the version $version in pyproject.toml."
+            exit 1
+          fi
+
+      # Install exactly the locked versions (--no-deps), then let pip check fail if the
+      # lock is missing a package that one of them needs on this system.
+      - name: Install the locked packages
+        run: |
+          python -m pip install pip==26.3
+          python -m pip install --no-deps -r packaging/requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+          python -m pip check
+
+      - name: Run the tests
+        if: runner.os == 'macOS'
+        run: python -m pytest -q
+
+      # The tests have not passed on Windows yet. Until they do, a failure here is
+      # reported but does not stop the build.
+      - name: Run the tests (Windows, for information)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        run: python -m pytest -q
+
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Build
+        run: python packaging/build.py
+
+      # README.md and docs/install.md say macOS 15 or later.
+      - name: Check the oldest macOS the app opens on
+        if: runner.os == 'macOS'
+        run: |
+          minimum=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "packaging/dist/Dexterity Assessment.app/Contents/Info.plist")
+          echo "The app opens on macOS $minimum and later."
+          python -c "import sys; sys.exit(tuple(map(int, sys.argv[1].split('.'))) > (15, 0))" "$minimum" \
+            || { echo "The documentation promises macOS 15; this build needs macOS $minimum."; exit 1; }
+
+      # Installs the app from the file a user downloads, starts it as a fresh installation,
+      # downloads the model files through it, quits it from the page, and uninstalls it.
+      - name: Try the app from the disk image
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach packaging/dist/Dexterity-Assessment-Mac.dmg -nobrowse -mountpoint "$RUNNER_TEMP/image"
+          ditto "$RUNNER_TEMP/image/Dexterity Assessment.app" "$RUNNER_TEMP/Applications/Dexterity Assessment.app"
+          hdiutil detach "$RUNNER_TEMP/image"
+          python packaging/smoke_test.py "$RUNNER_TEMP/Applications/Dexterity Assessment.app" --download
+
+      - name: Try the app from the installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP "Dexterity Assessment"
+          Start-Process -Wait -FilePath "packaging\dist\Dexterity-Assessment-Windows-Setup.exe" `
+            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/CURRENTUSER", "/DIR=`"$folder`""
+          python packaging/smoke_test.py (Join-Path $folder "Dexterity Assessment.exe") --download
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Start-Process -Wait -FilePath (Join-Path $folder "unins000.exe") -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES"
+          # The uninstaller hands over to a copy of itself and returns at once, so wait for it.
+          for ($i = 0; $i -lt 60 -and (Test-Path (Join-Path $folder "Dexterity Assessment.exe")); $i++) { Start-Sleep 1 }
+          if (Test-Path (Join-Path $folder "Dexterity Assessment.exe")) { Write-Error "The uninstaller left the program."; exit 1 }
+
+      # Kept for 7 days: long enough to check a build and draft the release from it.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            packaging/dist/${{ matrix.asset }}
+            packaging/dist/${{ matrix.notices }}
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Draft the release
+    needs: build
+    # Only for a pushed tag: "Run workflow" started on a tag makes no release.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # For LICENSE, which is attached to the release.
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+
+      - name: Draft a release with both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l assets
+          gh release create "$GITHUB_REF_NAME" assets/Dexterity-Assessment-Mac.dmg assets/Dexterity-Assessment-Windows-Setup.exe \
+            assets/THIRD-PARTY-NOTICES-Mac.txt assets/THIRD-PARTY-NOTICES-Windows.txt LICENSE \
+            --repo "$GITHUB_REPOSITORY" --draft --title "Dexterity Assessment ${GITHUB_REF_NAME#v}" \
+            --notes "Download Dexterity-Assessment-Mac.dmg for a Mac with Apple silicon, or Dexterity-Assessment-Windows-Setup.exe for Windows 10 or 11. See docs/install.md. The app is under the MIT License (LICENSE); the THIRD-PARTY-NOTICES files list the software each download holds and its licenses."

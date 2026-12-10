@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dexterity assessment</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/patient.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__brand" href="#/">Dexterity assessment</a>
+    <nav class="topbar__crumbs" id="crumbs" aria-label="Where you are"></nav>
+    <p class="topbar__jobs" id="jobs" role="status"></p>
+    <div class="textsize" id="text-size" role="group" aria-label="Text size"></div>
+    <a href="#/settings">Settings</a>
+    <button class="button button--small" id="quit" type="button" hidden>Quit</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer__legend" id="legend"></div>
+    <p class="footer__notice">Research measurement tool, not a medical device. Every result must be checked by a clinician.</p>
+  </footer>
+
+  <!-- Confirmations such as "saved" are also spoken by screen readers from here. -->
+  <p class="visually-hidden" id="announcer" role="status" aria-live="polite"></p>
+
+  <noscript><p class="banner">This app needs JavaScript to be switched on in the browser.</p></noscript>
+</body>
+</html>

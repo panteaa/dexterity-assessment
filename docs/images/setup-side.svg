@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="t d">
+  <title id="t">The front-left camera of the demonstration recordings, seen from the side</title>
+  <desc id="d">The camera stands 45 cm above the table top, tilted 37 degrees down, and looks at the apparatus from 59 to 67 cm away. The top of its picture passes about 30 cm above the table over the apparatus; in the Box and Blocks Test the hand rose up to 36 cm, above the top of the picture.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .ink { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .line { stroke: #1f2328; fill: none; }
+    .faint { stroke: #8c959f; fill: none; }
+    .table { fill: #f2f4f7; stroke: #8c959f; }
+    .tabletop { stroke: #1f2328; }
+    .app { fill: #ffffff; stroke: #1f2328; }
+    .person { fill: #ffffff; stroke: #1f2328; }
+    .arm { stroke: #57606a; fill: none; }
+    .camA { fill: #0969da; }
+    .coneA { fill: #0969da; fill-opacity: 0.07; stroke: #0969da; stroke-opacity: 0.45; }
+    .sightA { stroke: #0969da; fill: none; }
+    .camB { fill: #bc4c00; }
+    .coneB { fill: #bc4c00; fill-opacity: 0.07; stroke: #bc4c00; stroke-opacity: 0.45; }
+    .sightB { stroke: #bc4c00; fill: none; }
+    .warn { stroke: #cf222e; fill: none; }
+    .warnText { fill: #cf222e; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+    .small { font-size: 13px; }
+    .bold { font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .ink { fill: #e6edf3; }
+      .muted { fill: #9198a1; }
+      .line { stroke: #e6edf3; }
+      .faint { stroke: #656c76; }
+      .table { fill: #1c2128; stroke: #656c76; }
+      .tabletop { stroke: #e6edf3; }
+      .app { fill: #0d1117; stroke: #e6edf3; }
+      .person { fill: #0d1117; stroke: #e6edf3; }
+      .arm { stroke: #9198a1; }
+      .camA { fill: #4493f8; }
+      .coneA { fill: #4493f8; fill-opacity: 0.10; stroke: #4493f8; }
+      .sightA { stroke: #4493f8; }
+      .camB { fill: #f0883e; }
+      .coneB { fill: #f0883e; fill-opacity: 0.10; stroke: #f0883e; }
+      .sightB { stroke: #f0883e; }
+      .warn { stroke: #ff7b72; }
+      .warnText { fill: #ff7b72; }
+    }
+  </style>
+  <rect class="bg" width="760" height="450" rx="8"/>
+
+  <!-- Table -->
+  <line class="tabletop" x1="70" y1="330" x2="670" y2="330" stroke-width="3"/>
+  <line class="faint" x1="90" y1="330" x2="90" y2="360" stroke-width="2"/>
+  <line class="faint" x1="650" y1="330" x2="650" y2="360" stroke-width="2"/>
+  <text class="muted small" x="100" y="352">Table</text>
+
+  <!-- Vertical field of view (43 degrees) -->
+  <path class="coneA" d="M110 106.5 L660 258.5 L660 330 L246.7 330 Z" stroke-width="1"/>
+  <text class="muted small" x="540" y="217.3" text-anchor="middle" transform="rotate(15.4 540 225.3)">top of the picture</text>
+
+  <!-- Apparatus -->
+  <rect class="app" x="320" y="305" width="120" height="25" rx="3" stroke-width="2"/>
+  <text class="ink bold" x="380" y="354" text-anchor="middle">Test apparatus</text>
+
+  <!-- Line of sight to the apparatus -->
+  <line class="sightA" x1="110" y1="106.5" x2="380" y2="305" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="ink" x="270.5" y="205.7" text-anchor="middle" transform="rotate(36.3 270.5 205.7)">59–67 cm</text>
+
+  <!-- Camera, tilted 37 degrees down -->
+  <rect class="camA" x="90" y="98.5" width="40" height="16" rx="3" transform="rotate(37 110 106.5)"/>
+  <line class="faint" x1="110" y1="106.5" x2="205" y2="106.5" stroke-width="1"/>
+  <path class="line" d="M176 106.5 A66 66 0 0 1 162.7 146.2" stroke-width="1.5"/>
+  <text class="ink" x="184" y="132.5">37°</text>
+
+  <!-- Height above the table -->
+  <line class="line" x1="60" y1="106.5" x2="60" y2="330" stroke-width="1.5"/>
+  <line class="line" x1="52" y1="106.5" x2="68" y2="106.5" stroke-width="1.5"/>
+  <line class="line" x1="52" y1="330" x2="68" y2="330" stroke-width="1.5"/>
+  <text class="ink" x="52" y="223.2" text-anchor="end">45 cm</text>
+
+  <!-- Highest the hand rose in the Box and Blocks Test -->
+  <line class="warn" x1="300" y1="150" x2="460" y2="150" stroke-width="2" stroke-dasharray="4 4"/>
+  <text class="warnText small" x="468" y="146">hand at its highest in the</text>
+  <text class="warnText small" x="468" y="162">Box and Blocks Test: 36 cm</text>
+
+  <!-- Label -->
+  <text class="ink bold" x="110" y="62.5" text-anchor="middle">Front-left camera</text>
+
+  <text class="muted small" x="380" y="420" text-anchor="middle">The front-right camera stood 46 cm above the table, tilted 27° down, 73–84 cm from the apparatus;</text>
+  <text class="muted small" x="380" y="438" text-anchor="middle">the hand stayed inside its picture throughout. Distances are straight lines to the middle of the apparatus.</text>
+</svg>

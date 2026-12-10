@@ -1,0 +1,130 @@
+/* The guide at the top of the patient list (js/views/welcome.js). */
+
+.welcome {
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.welcome__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.welcome__words {
+  flex: 1;
+  min-width: 0;
+  max-width: 62ch;
+}
+
+.welcome__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.welcome__words p {
+  margin: 0 0 var(--space-2);
+}
+
+.welcome__small {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.welcome__lead > svg {
+  flex: none;
+  width: 300px;
+  max-width: 34%;
+  margin-left: auto;
+}
+
+.welcome__tests,
+.welcome__steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome__tests {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.welcome__steps {
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.welcome__test,
+.welcome__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.welcome__test {
+  padding: var(--space-3);
+  background: var(--accent-soft);
+  border-radius: var(--radius-s);
+}
+
+.welcome__test svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.welcome__test circle {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.welcome__test strong,
+.welcome__step strong {
+  display: block;
+}
+
+.welcome__test span,
+.welcome__step div span {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.welcome__number {
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.8em;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .welcome__tests,
+  .welcome__steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .welcome__lead > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .welcome__tests,
+  .welcome__steps {
+    grid-template-columns: 1fr;
+  }
+}

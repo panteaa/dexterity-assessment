@@ -1,0 +1,11 @@
+# What the installed app is built with, on top of requirements.txt (the tested versions of the
+# analysis packages). A build installs requirements-lock.txt instead of these two files; it
+# holds the same versions plus everything they pull in (packaging/README.md).
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+# Downloads check certificates against the operating system's store (ue_assess.pose.download).
+truststore==0.10.5
+# The Dock app on macOS and the tray icon on Windows (ue_assess.launcher).
+pyobjc-core==13.1 ; sys_platform == "darwin"
+pyobjc-framework-Cocoa==13.1 ; sys_platform == "darwin"
+pystray==0.19.5 ; sys_platform == "win32"

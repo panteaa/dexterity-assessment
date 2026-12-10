@@ -1,0 +1,433 @@
+/*
+ * The patient page: the scope line, the overview grid, the trend cards, the list
+ * of measures to choose from, and what the tabs hide when printing.
+ *
+ * Colors and sizes are the custom properties of app.css. As everywhere in the app,
+ * how far a value can be trusted is shown by a mark and a word, never by color alone.
+ */
+
+/* ---- scope ------------------------------------------------------------------ */
+
+.patient__scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.patient__scope-label,
+.assistant__scope-label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.patient__scope-text {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.patient__scope .tag {
+  cursor: help;
+}
+
+.patient__scope .button {
+  margin-left: auto;
+}
+
+.patient__toolbar {
+  margin-bottom: 10px;
+}
+
+.patient__toolbar > .toolbar {
+  flex: 1;
+  margin: 0;
+}
+
+/* ---- overview --------------------------------------------------------------- */
+
+.visits__scroll {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.visits {
+  width: auto;
+  min-width: 100%;
+}
+
+.visits th,
+.visits td {
+  vertical-align: middle;
+}
+
+.visits thead th {
+  white-space: nowrap;
+}
+
+/* The name of the row stays in view while the days scroll sideways. */
+.visits th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 150px;
+  max-width: 46vw;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.visits thead th:first-child {
+  background: inherit;
+}
+
+.visits thead tr {
+  background: var(--bg);
+}
+
+.visits tbody th > span:first-child {
+  padding: 2px 4px;
+}
+
+.visits__about {
+  padding-left: 4px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.visits__group {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.visits__group:hover {
+  background: var(--accent-soft);
+}
+
+.visits__group[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.visits__cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.visits__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 58px;
+  min-height: 34px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.visits__cell:hover {
+  border-color: var(--accent);
+}
+
+/* In scope: a heavier frame and a check mark, so it does not depend on color. */
+.visits__cell[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.visits__cell[aria-pressed="true"]::after {
+  content: "\2713";
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.visits__cell--estimated .visits__number {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.visits__cell--unreliable {
+  color: var(--grayed);
+  font-weight: 400;
+}
+
+.visits__cell--unavailable,
+.visits__cell--pending {
+  border-style: dashed;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.visits__cell--pending {
+  cursor: default;
+}
+
+/* Left out of comparisons: round, like the ring that marks it in the charts. */
+.visits__cell--left-out {
+  border-radius: 999px;
+}
+
+.visits__state {
+  font-size: 0.8rem;
+}
+
+/* ---- trends ----------------------------------------------------------------- */
+
+.trends__head,
+.compare__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.trends__head h2,
+.compare__head h2 {
+  margin: 0;
+}
+
+.trends__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.trend--score {
+  grid-column: span 2;
+}
+
+@media (max-width: 560px) {
+  .trend--score {
+    grid-column: auto;
+  }
+}
+
+/* The target of a link from a chat answer or a report sentence. */
+.trend--lit,
+.compare__row--lit > th,
+.recordings__row--lit > td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.visits__cell--lit {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trend__title {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.trend__direction {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Tall enough for a value with a reason and two changes, so that a card keeps its height while it is read. */
+.trend__readout {
+  margin-top: 6px;
+}
+
+.trend__readout:not(:last-child) {
+  min-height: 6.6em;
+}
+
+.trend__when,
+.trend__changes {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.trend__value .value__number {
+  font-size: 1.3rem;
+}
+
+.trend--score .trend__value .value__number {
+  font-size: 1.7rem;
+}
+
+.trend__canvas {
+  display: block;
+  width: 100%;
+  height: 80px;
+  margin-top: auto;
+  border-radius: 3px;
+  cursor: crosshair;
+}
+
+.trend--score .trend__canvas {
+  height: 110px;
+}
+
+/* ---- the list of measures to choose from ------------------------------------ */
+
+.picker {
+  position: relative;
+  margin-left: auto;
+}
+
+.picker > summary {
+  list-style: none;
+}
+
+.picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.picker[open] > summary {
+  border-color: var(--accent);
+}
+
+.picker__list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  width: min(400px, calc(100vw - 50px));
+  max-height: min(60vh, 440px);
+  overflow: auto;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.14);
+}
+
+.picker__all {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-size: 0.87rem;
+}
+
+.picker__group {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.picker__group legend {
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.picker__choice {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+/* A joint: its range, and after it, smaller, its lowest and highest angle. */
+.picker__joint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+
+.picker__ends {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.picker__end {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+/* ---- compare, report and chat inside the page -------------------------------- */
+
+/* A recording's details go under its date, so they do not widen the column. */
+.compare__table thead th .tag {
+  display: table;
+  margin-top: 2px;
+}
+
+.compare__absent {
+  margin: 8px 0 0;
+  font-size: 0.87rem;
+}
+
+/* Inside the tab the report drops the padding and frame of a .note page; the panel sets the layout. */
+.patient__report.note {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+@media print {
+  .patient .tabs__list,
+  .patient .page__head p,
+  .patient__scope .tag,
+  .patient__toolbar,
+  .picker {
+    display: none !important;
+  }
+
+  .patient__scope {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .trend,
+  .visits__scroll {
+    break-inside: avoid;
+  }
+}

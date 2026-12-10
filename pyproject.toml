@@ -1,0 +1,48 @@
+[build-system]
+# 77 is the first setuptools that reads project.license as an SPDX expression.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ue-assess"
+version = "0.1.0"
+description = "Upper-extremity dexterity test analysis from two RealSense depth cameras"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+# Only the versions pinned in requirements.txt were tested, on Python 3.12; these
+# lower bounds were not.
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    # rtmlib asks for both OpenCV wheels and mediapipe for the contrib one. They
+    # install into the same place, so the two must be the same version.
+    "opencv-python>=4.10",
+    "opencv-contrib-python>=4.10",
+    "onnxruntime>=1.19",
+    "mediapipe>=0.10.14",
+    "rtmlib>=0.0.15",
+    "imageio-ffmpeg>=0.5",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx2"]
+# Building the installed app (packaging/); the tested versions are in packaging/requirements-app.txt.
+app = [
+    "pyinstaller>=6.10",
+    "pyinstaller-hooks-contrib>=2024.8",
+    "truststore>=0.9",
+    "pyobjc-core>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
+    "pystray>=0.19; sys_platform == 'win32'",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

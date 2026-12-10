@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Camera layout of the demonstration recordings, seen from above</title>
+  <desc id="d">The patient sits at the table with the test apparatus in front of them and works with the right hand. Both cameras stand across the table from the patient, beyond the apparatus, about 1.05 m apart: one at the patient's front-left, 41 to 54 cm from the apparatus along the table, and one at the patient's front-right, 61 to 72 cm from it. Each is aimed at the apparatus.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .ink { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .line { stroke: #1f2328; fill: none; }
+    .faint { stroke: #8c959f; fill: none; }
+    .table { fill: #f2f4f7; stroke: #8c959f; }
+    .tabletop { stroke: #1f2328; }
+    .app { fill: #ffffff; stroke: #1f2328; }
+    .person { fill: #ffffff; stroke: #1f2328; }
+    .arm { stroke: #57606a; fill: none; }
+    .camA { fill: #0969da; }
+    .coneA { fill: #0969da; fill-opacity: 0.07; stroke: #0969da; stroke-opacity: 0.45; }
+    .sightA { stroke: #0969da; fill: none; }
+    .camB { fill: #bc4c00; }
+    .coneB { fill: #bc4c00; fill-opacity: 0.07; stroke: #bc4c00; stroke-opacity: 0.45; }
+    .sightB { stroke: #bc4c00; fill: none; }
+    .warn { stroke: #cf222e; fill: none; }
+    .warnText { fill: #cf222e; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+    .small { font-size: 13px; }
+    .bold { font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .ink { fill: #e6edf3; }
+      .muted { fill: #9198a1; }
+      .line { stroke: #e6edf3; }
+      .faint { stroke: #656c76; }
+      .table { fill: #1c2128; stroke: #656c76; }
+      .tabletop { stroke: #e6edf3; }
+      .app { fill: #0d1117; stroke: #e6edf3; }
+      .person { fill: #0d1117; stroke: #e6edf3; }
+      .arm { stroke: #9198a1; }
+      .camA { fill: #4493f8; }
+      .coneA { fill: #4493f8; fill-opacity: 0.10; stroke: #4493f8; }
+      .sightA { stroke: #4493f8; }
+      .camB { fill: #f0883e; }
+      .coneB { fill: #f0883e; fill-opacity: 0.10; stroke: #f0883e; }
+      .sightB { stroke: #f0883e; }
+      .warn { stroke: #ff7b72; }
+      .warnText { fill: #ff7b72; }
+    }
+  </style>
+  <rect class="bg" width="760" height="560" rx="8"/>
+
+  <!-- Table -->
+  <rect class="table" x="165.4" y="109.6" width="481.8" height="257.4" rx="6" stroke-width="1.5"/>
+  <text class="muted small" x="637.2" y="357" text-anchor="end">Table</text>
+
+  <!-- Front-left camera: view cone (about 70 degrees wide), sight line to the apparatus, body -->
+  <path class="coneA" d="M234.7 159.1 L460.7 148.8 A226.2 226.2 0 0 1 321.7 367.9 Z" stroke-width="1"/>
+  <line class="sightA" x1="244.8" y1="165.5" x2="370" y2="244.9" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect class="camA" x="216.7" y="152.1" width="36" height="14" rx="3" transform="rotate(-57.6 234.7 159.1)"/>
+
+  <!-- Front-right camera: view cone (about 70 degrees wide), sight line to the apparatus, body -->
+  <path class="coneB" d="M581.2 192.1 L395.2 406.3 A283.7 283.7 0 0 1 316.3 90.6 Z" stroke-width="1"/>
+  <line class="sightB" x1="569.6" y1="195" x2="370" y2="244.9" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect class="camB" x="563.2" y="185.1" width="36" height="14" rx="3" transform="rotate(76 581.2 192.1)"/>
+
+  <!-- Distance between the cameras -->
+  <line class="faint" x1="235.8" y1="147.2" x2="238.5" y2="119.3" stroke-width="1"/>
+  <line class="faint" x1="582.3" y1="180.2" x2="585" y2="152.3" stroke-width="1"/>
+  <line class="line" x1="237.9" y1="125.3" x2="584.4" y2="158.3" stroke-width="1.5"/>
+  <text class="ink" x="411.2" y="133.8" text-anchor="middle" transform="rotate(5.4 411.2 141.8)">about 1.05 m apart</text>
+
+  <!-- Apparatus -->
+  <rect class="app" x="315.6" y="216.8" width="108.9" height="56.1" rx="4" stroke-width="2"/>
+  <text class="ink bold" x="342.8" y="240.9" text-anchor="middle">Test</text>
+  <text class="ink bold" x="342.8" y="258.9" text-anchor="middle">apparatus</text>
+
+  <!-- Patient seen from above, reaching with the right hand -->
+  <path class="arm" d="M426.1 423.1 L449.2 343.9 L404.4 271.5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse class="person" cx="400.4" cy="261.5" rx="9" ry="13" stroke-width="2" transform="rotate(-30 400.4 261.5)"/>
+  <ellipse class="person" cx="370" cy="433" rx="75.9" ry="24.8" stroke-width="2"/>
+  <circle class="person" cx="370" cy="433" r="21.4" stroke-width="2"/>
+  <text class="ink bold" x="370" y="479.8" text-anchor="middle">Patient</text>
+  <text class="muted small" x="286.1" y="438" text-anchor="end">patient’s left</text>
+  <text class="muted small" x="453.9" y="438">patient’s right</text>
+
+  <!-- Distances along the table to the middle of the apparatus -->
+  <text class="ink" x="307.7" y="193.6" text-anchor="middle" transform="rotate(32.4 307.7 193.6)">41–54 cm</text>
+  <text class="ink" x="473.2" y="208.8" text-anchor="middle" transform="rotate(346 473.2 208.8)">61–72 cm</text>
+
+  <!-- Labels -->
+  <text class="ink bold" x="226.7" y="63.1" text-anchor="middle">Front-left camera</text>
+  <text class="muted small" x="226.7" y="81.1" text-anchor="middle">45 cm above the table,</text>
+  <text class="muted small" x="226.7" y="97.1" text-anchor="middle">tilted 37° down</text>
+  <text class="ink bold" x="589.2" y="66.1" text-anchor="middle">Front-right camera</text>
+  <text class="muted small" x="589.2" y="84.1" text-anchor="middle">46 cm above the table,</text>
+  <text class="muted small" x="589.2" y="100.1" text-anchor="middle">tilted 27° down</text>
+
+  <text class="muted small" x="380" y="530" text-anchor="middle">The layout of the demonstration recordings, a test of the right hand. One good layout, not the only one.</text>
+  <text class="muted small" x="380" y="548" text-anchor="middle">Distances are measured along the table to the middle of the apparatus.</text>
+</svg>

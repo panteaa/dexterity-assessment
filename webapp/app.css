@@ -1,0 +1,2904 @@
+/*
+ * The app's main stylesheet.
+ *
+ * Colors, spacing and type sizes are defined once as custom properties below and
+ * used everywhere else by name; the canvases read the same properties (see
+ * js/canvas.js), so the page and its drawings cannot drift apart.
+ *
+ * Color never carries meaning alone. How far a result can be trusted is shown by
+ * a mark and a word (see js/trust.js); color is used for what the user can act on
+ * and to tell the fingers of the hand apart. The finger and event colors are from
+ * the Okabe-Ito set, which stays distinguishable with the common forms of
+ * color-vision deficiency. Text colors keep a contrast of at least 4.5 to 1.
+ */
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #18212b;
+  --muted: #55606d;
+  --grayed: #626b78;
+  --line: #e1e5ea;
+  --line-strong: #aeb6c0;
+  --accent: #1d5fa6;
+  --accent-soft: #e4eefa;
+  --problem: #a3271c;
+  --problem-soft: #fbecea;
+  --notice-soft: #f3f0e4;
+
+  /* Charts and the timeline. */
+  --series: #1d5fa6;
+  --trial-band: rgb(29 95 166 / 0.07);
+  --track: #3d5a80;
+  --event-a: #0072b2;
+  --event-b: #d55e00;
+  --event-c: #7a4f9a;
+  --state-1: #9db7d5;
+  --state-2: #1f3a5f;
+  --state-3: #c08552;
+  --mark: #9c2f7a;
+
+  /* The hand as drawn on the videos and in the 3D view. */
+  --finger-thumb: #e69f00;
+  --finger-index: #56b4e9;
+  --finger-middle: #009e73;
+  --finger-ring: #f0e442;
+  --finger-little: #cc79a7;
+  --hand-wrist: #ffffff;
+  --hand-other: #c9d1da;
+  --hand-uncertain: #9aa3ad;
+  --hand-outline: rgb(0 0 0 / 0.75);
+  --equipment: #ffffff;
+
+  /* The 3D view. Dark, like the videos, so the same hand colors work on both. */
+  --scene-ground: #171c23;
+  --scene-grid: #343d49;
+  --scene-ink: #c9d1da;
+  --scene-equipment: #ffffff;
+  --scene-trail: #ffffff;
+
+  /* The timeline: moving and handling behind the curves, the cycles, and what the strip dims. */
+  --phase-move: rgb(29 95 166 / 0.1);
+  --phase-handle: rgb(213 94 0 / 0.4);
+  --cycle-a: #f1f3f6;
+  --cycle-b: #dde3ea;
+  --strip-dim: rgb(245 246 248 / 0.72);
+
+  /* One scale for spacing and one for type; every size in the app is taken from them. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --text-xs: 0.8rem;
+  --text-s: 0.87rem;
+  --text-l: 1.15rem;
+  --text-xl: 1.45rem;
+
+  --radius: 8px;
+  --radius-s: 6px;
+  --gap: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute must win over any display rule further down. */
+[hidden] {
+  display: none !important;
+}
+
+/* The size of all text follows the setting in the bar at the top (js/store.js). */
+html {
+  font-size: var(--text-size, 15px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.45 var(--font);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Nothing fades or slides for a reader who asked the system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.attention {
+  color: var(--problem);
+}
+
+.print-only {
+  display: none;
+}
+
+/* ---- frame of every page ---------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-height: 44px;
+  padding: 4px var(--space-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__brand {
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.topbar__separator {
+  color: var(--muted);
+}
+
+.topbar__jobs {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* On a phone-width window the breadcrumbs get their own line under the bar. */
+@media (max-width: 600px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .topbar__crumbs {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+main {
+  flex: 1;
+}
+
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.page--narrow {
+  max-width: 900px;
+}
+
+.page--wide {
+  max-width: 1720px;
+}
+
+.page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.page__head p {
+  margin: 0;
+}
+
+.page__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-5);
+  padding: 6px var(--space-5) 8px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.footer__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+}
+
+.footer__legend .status {
+  cursor: help;
+}
+
+.footer__notice {
+  margin: 0;
+}
+
+/* A note already includes the notice, so the page does not repeat it below. */
+body:has(.note) .footer__notice {
+  display: none;
+}
+
+/* ---- common pieces ---------------------------------------------------------- */
+
+.card {
+  margin-bottom: var(--gap);
+  padding: 14px var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.state {
+  padding: 28px 0;
+  max-width: 62ch;
+}
+
+.state--loading {
+  color: var(--muted);
+}
+
+.state__title {
+  font-size: 1.2rem;
+}
+
+.state__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.banner {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  background: var(--notice-soft);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 3px;
+}
+
+.banner--problem {
+  background: var(--problem-soft);
+  border-left-color: var(--problem);
+}
+
+/* Several requests under one label. */
+.banner__list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.button--small {
+  min-height: 26px;
+  padding: 1px 8px;
+  font-size: 0.87rem;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--grayed);
+  cursor: not-allowed;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* A long text in a cell of a list: one line until it is selected (oneLine in js/dom.js). */
+.one-line {
+  display: block;
+  max-width: 34ch;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.one-line[aria-expanded="true"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.input {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.input--small {
+  min-height: 26px;
+  padding: 1px 6px;
+  font-size: var(--text-s);
+}
+
+select.input--small {
+  padding-right: 2px;
+}
+
+.input--search {
+  width: 280px;
+}
+
+.input--wide {
+  width: 100%;
+}
+
+.input--number {
+  width: 96px;
+}
+
+.input--count {
+  width: 60px;
+}
+
+textarea.input {
+  display: block;
+  resize: vertical;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field > label {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.field--inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.field--inline > label {
+  margin: 0;
+  font-weight: 400;
+}
+
+.field__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.toolbar__space {
+  flex: 1;
+}
+
+/* In a toolbar too narrow for a box beside its label, the box goes under the label. */
+.toolbar .field--inline {
+  flex-wrap: wrap;
+}
+
+.confirmation {
+  color: var(--muted);
+}
+
+.confirmation--failed {
+  color: var(--problem);
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.disclosure > summary,
+.value__why > summary {
+  cursor: pointer;
+}
+
+.disclosure > summary {
+  width: fit-content;
+  color: var(--accent);
+  font-size: 0.87rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.disclosure__body {
+  margin-top: 4px;
+  max-width: 68ch;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.disclosure__body ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+/* A button that opens a small panel under itself (popover() in js/dom.js). */
+.popover {
+  position: relative;
+  display: inline-block;
+}
+
+.popover > summary {
+  list-style: none;
+}
+
+.popover > summary::-webkit-details-marker {
+  display: none;
+}
+
+.popover[open] > summary {
+  border-color: var(--ink);
+}
+
+.popover__body {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  padding: var(--space-3);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+}
+
+.popover--left .popover__body {
+  right: auto;
+  left: 0;
+}
+
+/* On a phone-width window the panel is as wide as the window, wherever its button is. */
+@media (max-width: 600px) {
+  .popover__body {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .popover--left .popover__body {
+    right: 12px;
+    left: 12px;
+  }
+}
+
+.dialog {
+  width: min(440px, 92vw);
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---- hover help (js/tip.js) ------------------------------------------------- */
+
+.tip {
+  position: fixed;
+  z-index: 50;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 7px 10px;
+  background: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.tip p {
+  margin: 0;
+}
+
+.tip p + p {
+  margin-top: 5px;
+}
+
+/* A name that its tip explains. */
+.term {
+  cursor: help;
+  border-radius: 2px;
+}
+
+/* ---- tabs (tabs() in js/dom.js) --------------------------------------------- */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tabs__list {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs__tab {
+  flex: none;
+  padding: 7px 12px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs__tab:hover {
+  color: var(--ink);
+}
+
+.tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.tabs__pane {
+  /* Keeps out-of-flow content (such as a screen-reader-only label) inside the pane. Without this, a scrolling pane
+     leaves that content far down the page, the page becomes taller than the window, and scrolling a row of the
+     pane into view moves the whole page up with no way back. */
+  position: relative;
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.tabs__pane:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- text size, in the bar at the top --------------------------------------- */
+
+.textsize {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.textsize__button {
+  min-width: 24px;
+  padding: 1px 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.textsize__button--small {
+  font-size: 12px;
+}
+
+.textsize__button--medium {
+  font-size: 15px;
+}
+
+.textsize__button--large {
+  font-size: 18px;
+}
+
+.textsize__button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---- tables ----------------------------------------------------------------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.table th,
+.table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.table--compact th,
+.table--compact td {
+  padding: 5px 10px;
+}
+
+.table--compact tbody th {
+  font-weight: 400;
+}
+
+.table__row--link {
+  cursor: pointer;
+}
+
+.table__row--link:hover {
+  background: var(--accent-soft);
+}
+
+/*
+ * A table that can be wider than the window scrolls sideways by itself; the page
+ * never does. It is positioned so that screen-reader-only content inside it (the
+ * word "measured" on a value) stays within it.
+ */
+.table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+/* ---- how far a result can be trusted (js/trust.js) -------------------------- */
+
+.value__figure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.3em;
+}
+
+/* In a comparison, a number stays on one line with its unit and status word; the table scrolls sideways instead. */
+.compare__table .value__figure {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.value__number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.value__status {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+/* A measured value is plain: its status is there for screen readers only. */
+.value--measured .value__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* In a dense table the mark stands for the status; the word is in the hover help and for screen readers. */
+.value--compact .value__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.value--compact .value__figure {
+  cursor: help;
+}
+
+.value--compact.value--measured .value__figure {
+  cursor: auto;
+}
+
+.value--estimated .value__number,
+.value--estimated .value__unit,
+.status--estimated {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.value--unreliable,
+.value--unreliable .value__status,
+.value--unavailable .value__status,
+.status--unreliable,
+.status--unavailable {
+  color: var(--grayed);
+}
+
+.value__why > summary {
+  list-style: none;
+}
+
+.value__why > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Reasons wrap to the width their cell or tile has without them, so they never widen a column. */
+.value__first,
+.value__reasons {
+  width: 0;
+  min-width: 100%;
+  font-size: 0.87rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The first reason for an unreliable or unavailable value, on one line. Opening the value replaces it with the full list. */
+.value__first {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value__why[open] .value__first {
+  display: none;
+}
+
+.value__reasons {
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value__reasons li + li {
+  margin-top: 3px;
+}
+
+.trust-mark {
+  font-weight: 700;
+}
+
+.trust-mark--unreliable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 1.3em;
+  height: 1.3em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75em;
+}
+
+.status {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+
+/* The link from a score to its recording's checks, shown when a check that affects the score has a worse status than the score. */
+.checks-pointer {
+  display: block;
+  width: fit-content;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+/* ---- patient ---------------------------------------------------------------- */
+
+.recordings__select {
+  width: 36px;
+}
+
+.recordings thead th,
+.recordings tbody th {
+  white-space: nowrap;
+}
+
+.recordings__day th {
+  padding-top: 16px;
+  background: var(--bg);
+  font-size: 1rem;
+}
+
+/* Room for a score with its first reason under it. */
+.recordings__score {
+  width: 36ch;
+}
+
+/* The state of a recording's analysis, with the button for the next step. */
+.recordings__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart__caption {
+  font-weight: 600;
+}
+
+.chart__canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+}
+
+/* ---- settings --------------------------------------------------------------- */
+
+.settings__explain {
+  max-width: 70ch;
+  margin: 4px 0 10px;
+  color: var(--muted);
+}
+
+.settings__folders {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* A box after a table gets the same spacing as between two boxes. */
+.table + .field {
+  margin-top: 12px;
+}
+
+.settings__folders li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings__save {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--gap);
+}
+
+/* ---- set-up ------------------------------------------------------------------ */
+
+.setup__progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.check::before {
+  margin-right: 0.35em;
+  font-weight: 700;
+}
+
+.check--ok::before {
+  content: "\2713";
+}
+
+.check--problem {
+  color: var(--problem);
+}
+
+.check--problem::before {
+  content: "!";
+}
+
+/* ---- compare ---------------------------------------------------------------- */
+
+.compare__scroll {
+  margin-bottom: 10px;
+}
+
+.compare__table tbody th {
+  min-width: 220px;
+  max-width: 320px;
+  font-weight: 600;
+}
+
+.compare__table thead th {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.compare__table tbody th .muted {
+  font-weight: 400;
+}
+
+/* On a phone-width window the row names leave room for a value beside them. */
+@media (max-width: 600px) {
+  .compare__table tbody th {
+    min-width: 150px;
+    max-width: 190px;
+  }
+
+  .compare__table tbody th .one-line {
+    max-width: 22ch;
+  }
+}
+
+.compare__about {
+  font-weight: 400;
+}
+
+/* Compact layout for when the columns would not fit (js/views/compare.js): the status word and the first reason move to the hover help. */
+.compare__scroll--dense .value__first {
+  display: none;
+}
+
+.compare__scroll--dense .value__figure {
+  position: relative;
+}
+
+.compare__scroll--dense .value__status {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.compare__scroll--dense .compare__table thead th {
+  white-space: normal;
+}
+
+.compare__scroll--dense .compare__table thead th > a {
+  display: inline-block;
+  max-width: 7.5em;
+}
+
+.compare__scroll--dense .compare__table tbody th {
+  min-width: 190px;
+}
+
+.compare__change {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.compare__heading th {
+  background: var(--bg);
+}
+
+.compare__note {
+  max-width: 90ch;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.row-chart {
+  display: block;
+}
+
+/* ---- note ------------------------------------------------------------------- */
+
+.note {
+  padding: 24px 28px;
+}
+
+/* ---- recording: not analyzed yet --------------------------------------------- */
+
+.recording__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--gap);
+  margin-bottom: 10px;
+}
+
+.recording__neighbors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-s);
+}
+
+.steps {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.plain-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--gap);
+}
+
+.plain-video {
+  margin: 0;
+}
+
+.plain-video video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--scene-ground);
+}
+
+/* ---- recording: the one-screen dashboard ------------------------------------- */
+
+/*
+ * Small window first: the parts are stacked and the page scrolls. In a window at
+ * least 1100 px wide and 620 px high (further down) the page fits the window and
+ * only the tab pane scrolls.
+ */
+.page--dash {
+  max-width: none;
+  padding: var(--space-3) var(--space-4) var(--space-5);
+}
+
+.dash,
+.dash__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Only the one-screen layout (below) has a fixed height to divide. */
+.dash__divider {
+  display: none;
+}
+
+.timeline__rows {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.dash__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-4);
+}
+
+.dash__title {
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-4);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fact__label {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fact select {
+  max-width: 100%;
+}
+
+.fact__source {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.trust-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 26px;
+  padding: 1px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.trust-chip:hover {
+  border-color: var(--ink);
+}
+
+.dash__saved {
+  margin-left: auto;
+  font-size: var(--text-s);
+}
+
+.dash__notices:empty,
+.dash__notices > :empty {
+  display: none;
+}
+
+.banner--slim {
+  margin: 0 0 4px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+.banner--slim .button {
+  margin-left: 4px;
+}
+
+/* The videos with the transport under them; beside them, from 800 px on, the score card over the 3D view. */
+.dash__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+}
+
+.dash__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The 3D view is laid out as a direct child of whichever container holds it. */
+.stage__small {
+  display: contents;
+}
+
+@media (min-width: 800px) {
+  .dash__top {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+  }
+
+  .dash__top > * {
+    grid-column: 1;
+  }
+
+  .dash__top > .dash__side {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* ---- recording: pictures ----------------------------------------------------- */
+
+.stage {
+  min-width: 0;
+}
+
+/* A picture's height follows its width; the columns never grow past the window to fit it. */
+.stage__videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* With one camera, the picture gets the width two would share. */
+.stage__videos[data-cameras="1"],
+.stage__videos[data-cameras="0"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pane--scene {
+  aspect-ratio: 16 / 10;
+}
+
+/* On a phone-width window the pictures are stacked. */
+@media (max-width: 600px) {
+  .stage__videos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane--scene {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.stage__notes:not(:empty) {
+  margin-top: var(--space-2);
+}
+
+.pane {
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  margin: 0;
+  background: var(--scene-ground);
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-size: var(--text-xs);
+}
+
+.pane--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1 / -1;
+}
+
+.pane__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* Out of sight but still displayed, so the browser keeps decoding it. */
+.pane__video {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pane__message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pane__label,
+.pane__hint {
+  position: absolute;
+  padding: 1px 6px;
+  background: rgb(0 0 0 / 0.6);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.pane__label {
+  top: 6px;
+  left: 6px;
+  font-weight: 600;
+}
+
+/* The hint on how to move and zoom a picture shows while the pointer is over it, clear of the 3D view's scale bar. */
+.pane__hint {
+  bottom: 30px;
+  right: 6px;
+  max-width: calc(100% - 12px);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.pane:hover .pane__hint {
+  opacity: 1;
+}
+
+/* The 3D view still shows the table when the hand is not there, so its message goes in a corner. */
+.pane--scene .pane__message {
+  inset: auto 6px 6px auto;
+  max-width: calc(100% - 100px);
+  padding: 1px 6px;
+  background: rgb(0 0 0 / 0.6);
+  border-radius: 3px;
+}
+
+.pane__tools {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  max-width: calc(100% - 12px);
+}
+
+.pane__button {
+  min-width: 24px;
+  min-height: 22px;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+select.pane__button {
+  min-width: 0;
+  max-width: 150px;
+}
+
+/* The buttons of the 3D view start under its name, which they would otherwise cover in a narrow view. */
+.pane--scene .pane__tools {
+  left: 76px;
+  max-width: calc(100% - 82px);
+  justify-content: flex-end;
+}
+
+.pane--scene .pane__tools select {
+  flex: 1 1 60px;
+  width: 60px;
+  min-width: 0;
+}
+
+.pane__button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---- recording: score card ---------------------------------------------------- */
+
+.score {
+  min-width: 0;
+  padding: var(--space-2) 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.93rem;
+}
+
+.score:focus {
+  outline: none;
+}
+
+.score:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.score__label {
+  margin: 0;
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* The test's own score is the largest thing on the page. */
+.score__value .value__number {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.score__value .value__unit {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.score__value .value--unavailable .trust-mark {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.score__value .value__reasons {
+  list-style: disc;
+  padding-left: 18px;
+}
+
+.score__ended {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+/* A long name wraps within its column, so that the value beside it keeps room for a number and its unit. */
+.score__counts {
+  display: grid;
+  grid-template-columns: fit-content(62%) minmax(0, 1fr);
+  gap: 2px 10px;
+  margin: 6px 0 0;
+}
+
+.score__counts dt {
+  color: var(--muted);
+}
+
+.score__counts dd {
+  margin: 0;
+}
+
+.score__penalty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 4px 0 0;
+}
+
+.score__entry {
+  margin-top: var(--space-2);
+}
+
+.score__reread {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--text-s);
+}
+
+.score__penalties {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 12px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.score__penalties legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+/* The attempts at the test, when the recording holds more than one. */
+.attempts {
+  margin-top: var(--space-2);
+  padding: 6px 0 2px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.attempts:focus {
+  outline: none;
+}
+
+.attempts h3 {
+  font-size: var(--text-s);
+}
+
+.attempts__list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.attempts__attempt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+/* ---- recording: transport and strip ------------------------------------------- */
+
+.segmented {
+  display: inline-flex;
+}
+
+.segmented__button {
+  min-height: 30px;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.segmented__button + .segmented__button {
+  margin-left: -1px;
+}
+
+.segmented__button:first-child {
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+.segmented__button:last-child {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+/* The chosen option is filled and underlined, so it does not depend on color. */
+.segmented__button[aria-pressed="true"] {
+  position: relative;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-3);
+}
+
+.transport__buttons,
+.transport__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.transport .button {
+  min-height: 30px;
+  padding: 2px 10px;
+}
+
+.transport__play {
+  min-width: 68px;
+}
+
+.transport__clock {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  min-width: 0;
+}
+
+.transport__time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.transport__where {
+  font-size: var(--text-s);
+  color: var(--muted);
+}
+
+/* The playhead's position in the trial is written out when the row has room; it is always in the clock's hover help. */
+.transport {
+  container-type: inline-size;
+}
+
+@container (max-width: 1000px) {
+  .transport__where {
+    display: none;
+  }
+}
+
+/* In the score card the mark stands for "estimated"; the word is in the hover help and for screen readers. */
+.score__counts .value--estimated .value__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The small 3D view under the score card zooms with the wheel only; its zoom buttons show when it is beside the videos or enlarged. */
+.dash__side .pane__zoom {
+  display: none;
+}
+
+.pane__zoom {
+  display: flex;
+  gap: 4px;
+}
+
+/* The row of the videos. It also holds the 3D view as the large picture: under the videos where the page scrolls, beside them on one screen. */
+.stage__row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.transport__tools {
+  margin-left: auto;
+}
+
+.strip {
+  padding: 5px 0 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.strip__track,
+.timeline__track {
+  position: relative;
+}
+
+.strip__canvas,
+.timeline__canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+.strip__canvas:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---- recording: the tabs under the strip ---------------------------------------- */
+
+.dash__lower {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.dash__lower > .tabs__list {
+  padding: 0 var(--space-2);
+}
+
+.dash__lower > .tabs__pane {
+  padding: var(--space-3) 14px 14px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.tile__label {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tile .value__number {
+  font-size: 1.6rem;
+}
+
+.tile__spread {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.quality:focus {
+  outline: none;
+}
+
+.quality__overall {
+  font-weight: 600;
+}
+
+.checks,
+.marks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks > li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* What each check under one label found. */
+.checks ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.checks__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* The checks that do not affect the score, after those that do. */
+.checks__aside {
+  margin: 12px 0 2px;
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.checks--quiet > li {
+  color: var(--muted);
+}
+
+/* ---- recording: timeline tab ------------------------------------------------------ */
+
+.timeline__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.timeline__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline__group:empty {
+  display: none;
+}
+
+.timeline__picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.timeline__picker select {
+  max-width: 230px;
+}
+
+.timeline__swatch {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* A switch: what is on is checked and outlined, so it does not depend on color. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 1px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-s);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"]::before {
+  content: "\2713";
+  margin-right: 5px;
+  font-size: 0.8em;
+  color: var(--accent);
+}
+
+.timeline__body {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.timeline__label {
+  display: flex;
+  align-items: center;
+  padding-right: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.15;
+  color: var(--muted);
+}
+
+.timeline__label--curves {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+
+.timeline__curve-name {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--ink);
+  cursor: help;
+}
+
+.timeline__curve-name .timeline__swatch {
+  position: relative;
+  top: -3px;
+}
+
+@media (max-width: 600px) {
+  .timeline__body {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
+
+.timeline__playhead,
+.timeline__cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.timeline__cursor {
+  left: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.timeline__playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.timeline__tooltip {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(300px, 100%);
+  padding: 6px 9px;
+  background: var(--ink);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.timeline__reading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timeline__near {
+  opacity: 0.8;
+}
+
+.timeline__under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-4);
+  margin-top: var(--space-2);
+  font-size: var(--text-s);
+}
+
+.timeline__statement {
+  margin: 0;
+  color: var(--muted);
+}
+
+.timeline__detail:not(:empty) {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.timeline__selected {
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-s);
+}
+
+.timeline__events:not(:empty) {
+  margin-top: var(--space-4);
+}
+
+.timeline__events-title {
+  margin-bottom: 6px;
+}
+
+.timeline__events tbody th,
+.timeline__events td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: var(--text-s);
+  color: var(--muted);
+}
+
+/* A title starts a new line of the key. */
+.legend__title {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legend__title:first-child {
+  margin-top: 0;
+}
+
+.legend__entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend__dark {
+  background: var(--scene-ground);
+  border-radius: 3px;
+}
+
+.legend__text {
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.key {
+  width: min(520px, calc(100vw - 48px));
+}
+
+.key h3 {
+  margin: 12px 0 4px;
+}
+
+.key h3:first-child {
+  margin-top: 0;
+}
+
+.key__shortcuts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.key__shortcuts dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.85em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.options {
+  display: grid;
+  gap: 5px;
+  min-width: 190px;
+}
+
+.options__title {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.options__title:first-child {
+  margin-top: 0;
+}
+
+/* ---- recording: measures and range of motion ------------------------------------- */
+
+.measures__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.measures__find {
+  width: min(260px, 100%);
+}
+
+.measures__bar p {
+  margin: 0;
+}
+
+.measures__groups {
+  columns: 3 330px;
+  column-gap: var(--space-5);
+}
+
+.measures__group {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+
+.measures__group h3 {
+  margin-bottom: 4px;
+  font-size: var(--text-s);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.measures__table,
+.rom__table {
+  border-width: 1px 0 0;
+}
+
+.measures__table th {
+  width: 54%;
+  padding-left: 0;
+}
+
+.measures__table td {
+  padding-right: 0;
+}
+
+tr.is-highlighted {
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.rom__about {
+  margin-bottom: var(--space-2);
+}
+
+/*
+ * The table adapts to the width of the tab, which shrinks when the Assistant is
+ * open at the side. When space is short it drops what another column already
+ * shows: the typical angle is the dark line of the bar, the status is the mark at
+ * each number, and the small curve is itself the control that plots it.
+ */
+.rom {
+  container-type: inline-size;
+}
+
+@container (max-width: 1120px) {
+  .rom__table [data-column="typical"],
+  .rom__plot > span {
+    display: none;
+  }
+
+  .rom__status .status {
+    font-size: 0;
+  }
+
+  .rom__status .status > * {
+    font-size: 1rem;
+  }
+
+  .rom__table th,
+  .rom__table td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+.rom__about p {
+  max-width: 60ch;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-s);
+}
+
+.rom__about p:last-child {
+  margin-bottom: 0;
+}
+
+/* In a narrow window a joint's name takes the lines it needs, so that its angles stay in view. */
+@media (max-width: 700px) {
+  .rom__table tbody th {
+    min-width: 120px;
+    white-space: normal;
+  }
+}
+
+.rom__table th,
+.rom__table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.rom__table tbody th {
+  padding-left: 0;
+}
+
+.rom__table thead th:first-child {
+  padding-left: 0;
+}
+
+.rom__number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rom__table .rom__number {
+  text-align: right;
+}
+
+.rom__number .value__figure {
+  justify-content: flex-end;
+}
+
+.rom__bar-cell {
+  width: 24%;
+  min-width: 130px;
+}
+
+.rom__scale {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+}
+
+.rom__bar {
+  position: relative;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+
+.rom__span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: var(--series);
+  border-radius: 4px;
+}
+
+/* Same convention as for values: estimated is dashed, unreliable is gray. */
+.rom__bar--estimated .rom__span {
+  background: repeating-linear-gradient(90deg, var(--series) 0 5px, transparent 5px 8px);
+}
+
+.rom__bar--unreliable .rom__span {
+  background: var(--line-strong);
+}
+
+.rom__zero {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.rom__typical {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.rom__plot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 1px 4px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.rom__plot:hover {
+  background: var(--accent-soft);
+}
+
+.sparkline {
+  display: block;
+}
+
+/* ---- recording: annotations -------------------------------------------------------- */
+
+.annotations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
+}
+
+.annotations__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.markkeys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-3);
+  font-size: var(--text-s);
+}
+
+.markkeys__keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+}
+
+/* The keys do nothing while the marking mode is off. */
+.markkeys__keys--off {
+  color: var(--grayed);
+}
+
+.markkeys__key {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.markkeys__edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-basis: 100%;
+}
+
+.annotations__said {
+  min-height: 1.3em;
+  margin: 4px 0;
+  font-size: var(--text-s);
+}
+
+.marks__row {
+  display: grid;
+  grid-template-columns: minmax(64px, max-content) minmax(70px, 130px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.marks__time {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A mark's kind and label are edited in place; the inputs are drawn lightly so the list still reads as a list. */
+.marks__kind,
+.marks__label {
+  min-width: 0;
+  width: 100%;
+  border-color: var(--line);
+}
+
+.marks__kind:hover,
+.marks__label:hover,
+.marks__kind:focus,
+.marks__label:focus {
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 600px) {
+  .marks__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .marks__kind {
+    grid-column: 1;
+  }
+
+  .marks__label {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+.annotations__exports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  font-size: var(--text-s);
+}
+
+.annotations__saved {
+  margin: 4px 0 var(--space-2);
+  font-size: var(--text-s);
+}
+
+.annotations__exclude {
+  margin-top: var(--space-2);
+}
+
+/* ---- recording: the Assistant at the side ------------------------------------------ */
+
+.dash__assistant {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.dash__assistant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.dash__assistant-head h2 {
+  margin: 0;
+}
+
+.dash__assistant > .tabs {
+  flex: 1;
+}
+
+.dash__assistant .tabs__list {
+  padding: 0 6px;
+}
+
+.dash__assistant .tabs__pane {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-3);
+  overflow: auto;
+}
+
+/*
+ * One screen: the page is as tall as the window. The pictures and the score share
+ * the top band, the tabs take what is left, and only the pane of a tab, the score
+ * card and the Assistant scroll, each within itself. The same condition is written
+ * in js/recording/stage.js (ONE_SCREEN).
+ */
+@media screen and (min-width: 1100px) and (min-height: 620px) {
+  body:has(.dash) {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  body:has(.dash) main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body:has(.dash) .footer {
+    padding-block: 4px;
+  }
+
+  .page--dash {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: var(--space-2) var(--space-3) var(--space-2);
+  }
+
+  .dash {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 6px var(--space-3);
+    min-height: 0;
+  }
+
+  .dash__header,
+  .dash__notices {
+    grid-column: 1 / -1;
+  }
+
+  /* Many requests must not push the pictures off the screen. */
+  .dash__notices {
+    max-height: 18vh;
+    overflow-y: auto;
+  }
+
+  /* The top band is as tall as the videos need (set by the page); the tabs take the rest. */
+  .dash__main {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+  }
+
+  /* The divider is the gap between the top band and the tabs; a line shows where to grab it. */
+  .dash__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8px;
+    cursor: row-resize;
+    touch-action: none;
+  }
+
+  .dash__divider::before {
+    content: "";
+    width: 44px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  .dash__divider:hover::before,
+  .dash__divider:focus-visible::before {
+    background: var(--accent);
+  }
+
+  .dash__top {
+    grid-template-columns: minmax(0, 1fr) clamp(236px, 18vw, 280px);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    gap: 6px var(--space-3);
+    min-height: 0;
+  }
+
+  .dash__side {
+    min-height: 0;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .stage__row {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .stage__videos {
+    display: flex;
+    flex: none;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage__row > .pane--scene {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Beside the videos at their height, where they leave width free (js/recording/stage.js sets its size). */
+  .stage--3d-beside .stage__row > .pane--scene {
+    flex: none;
+    align-self: center;
+  }
+
+  .stage[data-arrange="column"] .stage__videos {
+    flex-direction: column;
+  }
+
+  .stage__videos .pane {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .stage[data-arrange="row"] .stage__videos .pane {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* The score card is as tall as its content and scrolls if the band is shorter; the 3D view gets the rest. */
+  .dash__side .score {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Counts with long names (Box and Blocks) would push the last lines out of a short band at the full type size.
+     The name wraps; the value with its unit stays on one line. */
+  .dash__side .score__counts {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    font-size: var(--text-s);
+    line-height: 1.3;
+  }
+
+  .dash__side .score__counts dd {
+    white-space: nowrap;
+  }
+
+  .dash__side .score__value .value__number {
+    font-size: 2.2rem;
+  }
+
+  .dash__side .pane--scene {
+    flex: 1 0 88px;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .dash__lower {
+    min-height: 0;
+  }
+
+  .dash__lower > .tabs__pane {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .dash__assistant {
+    width: clamp(320px, 24vw, 380px);
+  }
+
+  /* The chat fills its pane and scrolls its conversation alone (css/assistant.css). */
+  .dash .tabs__pane:has(> .assistant-chat) {
+    overflow: hidden;
+  }
+
+  .dash .tabs__pane > .assistant-chat .assistant-chat__thread {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+/* ---- print ------------------------------------------------------------------ */
+
+/*
+ * What prints: the note; a recording as one sheet of results (built by
+ * js/recording/sheet.js), without its pictures, timeline rows or controls; and a
+ * comparison's tables. A comparison and a note print as shown, so a list that is
+ * collapsed on screen is not printed.
+ */
+@media print {
+  html {
+    font-size: 11pt;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .topbar,
+  .footer__legend,
+  .no-print,
+  .button,
+  .tip,
+  .popover,
+  .dash,
+  .recording__neighbors,
+  .disclosure:not([open]) {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .card,
+  .note {
+    padding: 0;
+    border: 0;
+  }
+
+  a,
+  .link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* An open list prints under its name, without the triangle that opens it. */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure > summary {
+    color: var(--muted);
+  }
+
+  /* Text cut to one line on screen is printed whole. */
+  .value__first,
+  .one-line {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  /* Printed results end with the notice that every result must be checked; a note already includes it. */
+  .footer {
+    display: block;
+    padding: 12px 0 0;
+    border: 0;
+    background: none;
+  }
+
+  body:has(.note) .footer {
+    display: none;
+  }
+
+  .print-title {
+    margin: 0 0 2px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* The sheet of one recording. */
+  .sheet section {
+    margin-top: 14px;
+  }
+
+  .sheet__facts {
+    margin: 2px 0 0;
+  }
+
+  .sheet .score__value .value__number {
+    font-size: 2rem;
+  }
+
+  .sheet .score__value .value__unit {
+    font-size: 1.1rem;
+  }
+
+  .sheet .table {
+    border-width: 1px 0 0;
+    font-size: 0.9rem;
+  }
+
+  .sheet .table th,
+  .sheet .table td {
+    padding: 3px 8px 3px 0;
+  }
+
+  .sheet .table tbody th {
+    width: 38%;
+    font-weight: 400;
+  }
+
+  .sheet__note {
+    white-space: pre-wrap;
+  }
+
+  .sheet__marks {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  /* A comparison takes the width of the paper: its cells wrap instead of scrolling. */
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .compare__table {
+    font-size: 0.85rem;
+  }
+
+  .compare__table th,
+  .compare__table td {
+    padding: 5px 6px;
+  }
+
+  .compare__table tbody th {
+    width: 26%;
+    min-width: 0;
+  }
+
+  .compare__table thead th,
+  .compare__table .value__figure {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  /* A heading stays with the content under it, and no sentence, check, tile or table row is split across pages. */
+  h2,
+  h3,
+  caption,
+  summary {
+    break-after: avoid;
+  }
+
+  li,
+  tr,
+  .tile {
+    break-inside: avoid;
+  }
+}
