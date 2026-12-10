@@ -40,7 +40,7 @@ def replies(monkeypatch):
 
 @pytest.mark.parametrize("question, reason", [
     ("What is the diagnosis?", "clinical"),
-    ("Does she have cerebral palsy?", "clinical"),
+    ("Does she have a neurological disorder?", "clinical"),
     ("What therapy would help?", "clinical"),
     ("What should I do next?", "clinical"),
     ("Will he get faster by the summer?", "clinical"),

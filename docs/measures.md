@@ -9,7 +9,7 @@ comment. The timeline's curves and the joints' range of motion are built in
 `src/ue_assess/curves.py` from the angles defined in `src/ue_assess/rom.py`.
 
 Nothing is compared with a norm, because no reference values for these measures
-exist for children with cerebral palsy. No value is called better or worse either:
+exist for the children this app is meant for. No value is called better or worse either:
 whether a faster, straighter or shorter movement is progress depends on the child
 and on the therapy goal. Only the test score has an agreed direction.
 
@@ -246,6 +246,6 @@ never still come from simulation. The log dimensionless jerk, the sub-movement c
 the distance from the plane of a path and the sample entropy reproduce their known
 values on synthetic movements (a minimum-jerk reach, a movement made in two pieces,
 white noise). No recording of a patient was available, so it is not yet known how the
-measures behave with spasticity, dystonia or very slow movement. Their repeatability
+measures behave with stiff, involuntary or very slow movement. Their repeatability
 from one session to the next in the same person has not been measured. Until it has,
 small changes between recordings should not be read as change in the patient.

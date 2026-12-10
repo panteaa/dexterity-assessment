@@ -270,7 +270,7 @@ is the better performance."). Movement measures and joint angles are compared
 without calling a change better or worse: whether a faster or straighter movement is
 progress depends on the child and on the goal. Values that are unreliable or not
 available are not compared. Under each table, a note says what is known about the
-measurement error of the test's score in children with cerebral palsy.
+measurement error of the test's score when it is taken by hand.
 
 ## 9. Write the report, or ask a question
 

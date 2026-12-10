@@ -372,6 +372,6 @@ was also developed on these recordings. Counted and timed from the video frame b
 frame, the trials gave 47 blocks, about 24.0 s and 23.05 s; the analysis reports 47
 blocks, 24.05 s and 23.01 s, each *estimated*.
 
-What has not been checked: children, patients with cerebral palsy, the two-camera
+What has not been checked: children, patients, the two-camera
 analysis beyond one session, other clinic rooms, other camera layouts on real
 recordings, and apparatus of other makes.

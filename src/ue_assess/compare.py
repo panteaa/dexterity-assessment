@@ -2,8 +2,8 @@
 
 Comparison is only ever made between recordings of the same test done with the same
 hand, in the order they were recorded, and always against the patient's own earlier
-recording: there are no reference values for these measures in children with
-cerebral palsy to compare against.
+recording: there are no reference values for these measures in the
+children this app is meant for to compare against.
 
 A change is reported in the measure's own unit and in percent, with no verdict. Only
 the test score has an agreed direction (a shorter time or more blocks is the better
@@ -33,19 +33,19 @@ from ue_assess.tasks import NAMES, count_label
 # its source, never applied as a rule.
 MEASUREMENT_ERROR_NOTES = {
     "BBT": (
-        "With manual Box and Blocks scoring in children aged 5 to 12 with unilateral cerebral palsy, changes of "
+        "With manual Box and Blocks scoring in a published study of children aged 5 to 12, changes of "
         "fewer than about 6 blocks were within test-retest measurement error (Liang et al., Scientific Reports "
         "2021, doi:10.1038/s41598-021-00379-3). How repeatable this app's automatic count is has not been established yet."
     ),
     "9HPT": (
-        "In 27 patients with unilateral cerebral palsy, the smallest change in a manual Nine-Hole Peg Test "
+        "In a published study of 27 young patients, the smallest change in a manual Nine-Hole Peg Test "
         "time that exceeded measurement error was 4 s for the non-affected hand and 12 s for the affected hand "
         "(Mendoza-Sánchez et al., European Journal of Pediatrics 2022, doi:10.1007/s00431-022-04423-w). How "
         "repeatable this app's automatic time is has not been established yet."
     ),
     "FDT": (
-        "We found no published test-retest study of the Functional Dexterity Test in children with cerebral palsy "
-        "(searched December 2026). Read small changes with caution."
+        "For the Functional Dexterity Test, test-retest values are published for healthy adults and healthy children "
+        "only (searched December 2026). Read small changes with caution."
     ),
 }
 

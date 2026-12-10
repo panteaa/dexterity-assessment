@@ -355,9 +355,9 @@ CAME_BACK_PEGS = 3.0
 ABOVE_PEGS = 4.0
 # The start or the end of the test counts as seen when the hand fixes it to within
 # this. The score's error is then far smaller than the test's own repeatability:
-# two tries by the same child differ by seconds (in unilateral spastic cerebral palsy
-# the minimal detectable change is reported as 4 s for the non-affected hand and 12 s
-# for the affected one; Mendoza-Sánchez et al., Eur J Pediatr 2022).
+# two tries by the same child differ by seconds (a minimal detectable change of 4 s
+# for the non-affected hand and 12 s for the affected one is reported by
+# Mendoza-Sánchez et al., Eur J Pediatr 2022).
 SCORE_TOLERANCE_S = 0.5
 # A moment that the cameras leave uncertain by more than this is known less well
 # than a person can read it off the video, and a time that depends on it is

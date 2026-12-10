@@ -92,7 +92,7 @@ from ue_assess.tasks import NAMES
 
 NOTICE = (
     "Research measurement tool, not a medical device. Results must be checked by a clinician against the recordings. "
-    "Reference values for these measures in children with cerebral palsy do not exist."
+    "Reference values for these measures do not exist."
 )
 
 # Section headings, in the order the note presents them.

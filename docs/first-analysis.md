@@ -21,8 +21,7 @@ Press **Open Settings**.
 ![The Settings page with a data folder, a results folder, the model files folder and the two cameras found in the recordings](images/settings.png)
 
 1. Under **Where the recordings are**, type the full path of your data folder in
-   **Add a folder** (for example `/Volumes/ClinicDrive/Recordings` on a Mac or
-   `D:\Recordings` on Windows) and press **Add**. This is the folder that holds one
+   **Add a folder** (for example `/Volumes/ClinicDrive/Recordings`) and press **Add**. This is the folder that holds one
    folder per patient ([Record a session](recording.md#where-the-files-go)). The app
    only reads from it.
 2. Under **Where results are stored**, check the **Results folder**. Results,

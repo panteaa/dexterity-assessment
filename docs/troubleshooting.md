@@ -60,7 +60,7 @@ conversation are kept apart from the automatic results.
   open hole; an empty hand over the Box and Blocks partition looks like one carrying
   a block; thin pegs may not show in the depth image. Such events are flagged.
 - **There are no norms.** No reference values for the movement measures or the joint
-  angles exist for children with cerebral palsy, so none are shown, and no change in
+  angles exist for the children this app is meant for, so none are shown, and no change in
   a movement measure or an angle is called better or worse.
 - **The joint angles are not goniometer measurements.** They are worked out from the
   hand found in the pictures; expect errors of several degrees. The wrist's two

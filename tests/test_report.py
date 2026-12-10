@@ -265,7 +265,7 @@ def test_the_note_names_the_patient_the_recordings_and_what_the_tool_is():
                                      ("20260315_095803", "2026-03-15T09:58:03", "Mar 15, 2026, 9:58 AM"))]
     assert note["prose"] is None
     assert note["notice"] == ("Research measurement tool, not a medical device. Results must be checked by a clinician against the "
-                              "recordings. Reference values for these measures in children with cerebral palsy do not exist.")
+                              "recordings. Reference values for these measures do not exist.")
 
 
 def test_times_of_day_are_on_the_twelve_hour_clock_as_everywhere_in_the_app_and_seconds_tell_two_of_one_minute_apart():
@@ -1157,7 +1157,7 @@ def test_a_selection_too_long_to_reword_is_not_sent(ollama):
     "Is this normal for her age?",
     "Is 24 seconds a good time?",
     "What percentile is that?",
-    "Does he have cerebral palsy?",
+    "Does he have a neurological disorder?",
     "What is the diagnosis?",
     "Will she get faster by the summer?",
     "What is the prognosis for the left hand?",

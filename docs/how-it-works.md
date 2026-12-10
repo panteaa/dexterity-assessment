@@ -54,8 +54,8 @@ Hand Landmarker and RTMPose (which has its own hand detector and also looks wher
 MediaPipe found a hand). Each returns 21 points per hand: the wrist and four points
 along each finger.
 
-Neither model was trained on the hands of children with cerebral palsy, so neither is
-trusted alone. Where both place a joint in the same spot, the estimate is far more
+Neither model was trained on the hands of the children this app is meant for, so
+neither is trusted alone. Where both place a joint in the same spot, the estimate is far more
 likely to be right; where they differ, that difference goes into the joint's error
 estimate.
 

@@ -10,7 +10,7 @@ Two unrelated detectors are wrapped behind one small interface:
   confidence for each keypoint.
 
 Running both and comparing them is deliberate. Neither model was trained on the
-hands of children with cerebral palsy, so neither can be trusted blindly; where
+hands of the children this app is meant for, so neither can be trusted blindly; where
 two independently built models put a joint in the same place the estimate is far
 more likely to be right, and where they disagree the app can say so.
 
