@@ -1,0 +1,9 @@
+# The recorder's own environment, apart from the analysis (recorder/README.md).
+# Tested with Python 3.11 on Windows 11, RealSense SDK 2.59.2, cameras D435 and D435i
+# on firmware 5.17.0.10.
+numpy==2.4.6
+opencv-python==5.1.0.95
+# pyrealsense2 is not listed: where pip's copy may load, add
+#   pyrealsense2==2.59.2.11152
+# Where Windows application control blocks it, record.py loads the copy that the
+# RealSense SDK installer puts in its bin\x64 folder instead.

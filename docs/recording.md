@@ -1,9 +1,10 @@
 # Record a session
 
-This software analyzes recordings but does not make them: it has no recording
-program yet. Record with a program that saves each camera's pictures in the folder
-layout below. (Intel's RealSense Viewer saves `.bag` files, which this
-software does not read.)
+The app analyzes recordings but does not make them. They are made with the
+recorder in [recorder/](../recorder/README.md), a separate program that saves each
+camera's pictures in the folder layout below, or with any other program that saves
+that layout. (Intel's RealSense Viewer saves `.bag` files, which this software does
+not read.)
 
 ## Steps
 
