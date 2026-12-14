@@ -1,13 +1,22 @@
 # Dexterity assessment
 
-Scores three hand dexterity tests from video: the **Nine-Hole Peg Test**, the **Box
-and Blocks Test** and the **Functional Dexterity Test**. The patient is recorded with
-two Intel RealSense depth cameras, placed wherever both see the hand and the
-apparatus. The software works out where the cameras are, finds the apparatus and
-the hand, times or counts the test, and describes how the hand moved. Every result
-shows how far it can be trusted, and the clinician can correct anything the software
-got wrong. It was written for use with patients in a clinic. Everything runs on the
-clinic's own computer, so patient recordings never leave it.
+Hand dexterity tests such as the **Nine-Hole Peg Test**, the **Box and Blocks Test**
+and the **Functional Dexterity Test** are scored by hand: the clinician runs a
+stopwatch or counts blocks while watching the patient. The result is a single time
+or count. It says nothing about how the hand moved, and the score cannot be checked
+afterward because nothing of the test is kept.
+
+This app records each test with two Intel RealSense depth cameras, placed wherever
+both see the hand and the apparatus, and scores it from the video. The software
+works out where the cameras are, finds the apparatus and the hand, times or counts
+the test, and describes how the hand moved. Every result shows how far it can be
+trusted, and the clinician can correct anything the software got wrong.
+
+The goal is a record of each test that a clinician can check against the video and
+compare across visits: the usual score, plus how the hand moved to reach it.
+Everything runs on the clinic's own computer, so patient recordings never leave it.
+
+For the details, see the paper: arXiv link to be added.
 
 ![A recording in the app: the two camera views with the tracked hand, the score with its status, the 3D view, the timeline strip and the tabs](docs/images/app-recording.png)
 
@@ -42,19 +51,17 @@ range of motion, write the report.
 3. **Open a recording** to check the score against the video, correct what is wrong,
    compare visits and write the report ([reading a result](docs/reading-results.md)).
 
-## User guide
+## Documentation
 
-- [Install and start the app](docs/install.md)
-- [Set up the cameras and the table](docs/camera-setup.md)
-- [Record a session](docs/recording.md)
-- [Analyze your first recordings](docs/first-analysis.md)
-- [Read and correct a result](docs/reading-results.md)
-- [The report and the chat](docs/assistant.md)
-- [Troubleshooting and limits](docs/troubleshooting.md)
+Start with the [documentation index](docs/Home.md), or go straight to a page:
 
-Reference: [how each test is read](docs/tests.md), [movement
-measures](docs/measures.md), [how the analysis works](docs/how-it-works.md),
-[recording format](docs/recording-setup.md). All pages: [docs/Home.md](docs/Home.md).
+- Using the app: [install](docs/install.md), [camera setup](docs/camera-setup.md),
+  [recording](docs/recording.md), [first analysis](docs/first-analysis.md),
+  [reading a result](docs/reading-results.md), [report and chat](docs/assistant.md),
+  [troubleshooting](docs/troubleshooting.md)
+- How it works: [how each test is read](docs/tests.md),
+  [movement measures](docs/measures.md), [the analysis](docs/how-it-works.md),
+  [recording format](docs/recording-setup.md)
 
 ## What you get
 
