@@ -71,14 +71,14 @@ def test_the_columns_are_those_of_the_documented_table():
 
 def test_the_analysis_opens_what_the_recorder_writes(tmp_path):
     rec = tmp_path / "recording_20261124_123457"
-    _write_camera(rec / "250122073723", "250122073723", 1_795_540_405_443.7, 30, 1000 / 60)
-    _write_camera(rec / "405622070050", "405622070050", 1_795_540_405_447.9, 28, 1000 / 60, lost={10})
+    _write_camera(rec / "900000000001", "900000000001", 1_795_540_405_443.7, 30, 1000 / 60)
+    _write_camera(rec / "900000000002", "900000000002", 1_795_540_405_447.9, 28, 1000 / 60, lost={10})
 
     recording = open_recording(rec)
 
-    assert set(recording.cameras) == {"250122073723", "405622070050"}
+    assert set(recording.cameras) == {"900000000001", "900000000002"}
     assert recording.clock_shared and not recording.issues
-    first, second = recording.cameras["250122073723"], recording.cameras["405622070050"]
+    first, second = recording.cameras["900000000001"], recording.cameras["900000000002"]
     assert first.n_color == first.n_depth == 30
     assert first.fps == pytest.approx(60, rel=1e-3)
     assert first.calibration.depth_scale_m == 0.001
@@ -90,10 +90,10 @@ def test_the_analysis_opens_what_the_recorder_writes(tmp_path):
 
 def test_check_sync_reports_the_offset_between_the_cameras(tmp_path):
     rec = tmp_path / "recording_20261124_123457"
-    _write_camera(rec / "250122073723", "250122073723", 1_795_540_405_443.7, 120, 1000 / 60)
-    _write_camera(rec / "405622070050", "405622070050", 1_795_540_405_447.9, 120, 1000 / 60, lost={50, 51})
+    _write_camera(rec / "900000000001", "900000000001", 1_795_540_405_443.7, 120, 1000 / 60)
+    _write_camera(rec / "900000000002", "900000000002", 1_795_540_405_447.9, 120, 1000 / 60, lost={50, 51})
 
-    cameras = [check_sync.read_camera(rec / s) for s in ("250122073723", "405622070050")]
+    cameras = [check_sync.read_camera(rec / s) for s in ("900000000001", "900000000002")]
     assert [c.lost for c in cameras] == [0, 2]
     offsets = check_sync.offsets_ms(cameras[0].depth_ms, cameras[1].depth_ms, 1000 / 60)
     # Epoch milliseconds near 1.8e12 carry about 0.0002 ms of float rounding.
@@ -103,7 +103,7 @@ def test_check_sync_reports_the_offset_between_the_cameras(tmp_path):
 
 def test_check_sync_says_when_the_clocks_are_not_shared(tmp_path):
     rec = tmp_path / "recording_20261124_123457"
-    for serial in ("250122073723", "405622070050"):
+    for serial in ("900000000001", "900000000002"):
         _write_camera(rec / serial, serial, 0.0, 10, 1000 / 60)
         table = rec / serial / "timestamps.csv"
         table.write_text(table.read_text().replace("system_time", "hardware_clock"))

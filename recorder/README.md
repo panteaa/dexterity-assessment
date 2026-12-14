@@ -58,7 +58,7 @@ keep it on a drive the clinic protects, never inside the clone.
 ## The two cameras' timing
 
 Both cameras write their time stamps on the recording computer's clock
-(`ts_domain` `system_time`), so the analysis places them on one timeline. Without a
+(`ts_domain` `global_time`), so the analysis places them on one timeline. Without a
 sync cable each camera still takes its pictures on its own schedule: a frame of one
 is up to half a frame period from the nearest frame of the other (8.3 ms at 60 fps,
 16.7 ms at 30), by an amount that differs from one recording to the next and drifts
