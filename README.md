@@ -28,9 +28,12 @@ For the details, see the paper: arXiv link to be added.
 
 [![Download for Mac](docs/images/download-mac.svg)](https://github.com/panteaa/dexterity-assessment/releases/latest/download/Dexterity-Assessment-Mac.dmg)
 
-Mac with Apple silicon and macOS 15 or later. There is no Windows download yet. No terminal is needed. The app is not signed yet,
-so the first time you open it the computer asks whether to trust it: see [Install
-and start the app](docs/install.md).
+Mac with Apple silicon and macOS 15 or later. No terminal is needed. The app is not
+signed yet, so the first time you open it the computer asks whether to trust it: see
+[Install and start the app](docs/install.md).
+
+No Windows installer yet. On Windows the app can be installed from source (see [For
+developers](#for-developers)), though it hasn't been tested there.
 
 A three-minute [tutorial video](tutorial-video/tutorial.mp4) (no sound) walks through
 the app with one recording.
@@ -121,6 +124,9 @@ Install from source (Python 3.12):
     pip install -r requirements.txt -e .
     python -m ue_assess download-models
     python -m ue_assess serve          # then open http://127.0.0.1:8000
+
+On Windows, use `py -3.12 -m venv .venv` and `.venv\Scripts\activate` for the third
+and fourth lines.
 
 Run the tests with `python -m pytest -q` (add `--browser` for the web app's tests
 in a headless Chrome). [docs/developing.md](docs/developing.md) covers the code
