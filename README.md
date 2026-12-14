@@ -35,7 +35,7 @@ signed yet, so the first time you open it the computer asks whether to trust it:
 No Windows installer yet. On Windows the app can be installed from source (see [For
 developers](#for-developers)), though it hasn't been tested there.
 
-A three-minute [tutorial video](tutorial-video/tutorial.mp4) (no sound) walks through
+A three-minute [tutorial video](tutorial-video/tutorial.mp4) walks through
 the app with one recording.
 
 ## Quick start
