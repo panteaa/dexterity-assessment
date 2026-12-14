@@ -16,9 +16,9 @@ out from each recording
 
 ## Folder layout
 
-No recording program is part of this repository, so recordings must come from a
-program that writes the layout described below (Intel's RealSense Viewer saves
-`.bag` files, which this software does not read).
+The recorder in [recorder/](../recorder/README.md) writes the layout described
+below. Recordings may come from any other program that writes it too (Intel's
+RealSense Viewer saves `.bag` files, which this software does not read).
 
 One folder per patient, named with the patient's name or number. Inside it, one
 folder per test, and inside that one folder per recording:
